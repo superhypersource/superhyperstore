@@ -6,6 +6,7 @@ import kotlinx.collections.immutable.persistentListOf
 import zed.rainxch.core.domain.model.repository.DiscoveryPlatform
 import zed.rainxch.home.presentation.model.ChartTab
 import zed.rainxch.home.presentation.model.HomeRepoCardUi
+import zed.rainxch.home.presentation.model.SponsorBannerUi
 
 @Stable
 data class HomeState(
@@ -20,4 +21,5 @@ data class HomeState(
     val isPlatformPopupVisible: Boolean = false,
     val actionSheetCard: HomeRepoCardUi? = null,
     val isGridLayout: Boolean = false,
+    val sponsorBanner: SponsorBannerUi? = null,
 )

@@ -1,15 +1,24 @@
 package zed.rainxch.home.presentation
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
 import androidx.compose.foundation.lazy.staggeredgrid.itemsIndexed
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
@@ -18,6 +27,9 @@ import org.koin.compose.viewmodel.koinViewModel
 import zed.rainxch.core.domain.isDesktop
 import zed.rainxch.core.presentation.components.bars.KomiTopBar
 import zed.rainxch.core.presentation.components.bars.LocalTabCardSlot
+import zed.rainxch.core.presentation.components.buttons.KomiButton
+import zed.rainxch.core.presentation.components.buttons.KomiButtonSize
+import zed.rainxch.core.presentation.components.buttons.KomiButtonVariant
 import zed.rainxch.core.presentation.components.cards.DiscoveryRepoCard
 import zed.rainxch.core.presentation.components.cards.KomiRepoCardFeed
 import zed.rainxch.core.presentation.components.discovery.DiscoveryChip
@@ -29,7 +41,12 @@ import zed.rainxch.core.presentation.components.discovery.DiscoverySearchButton
 import zed.rainxch.core.presentation.components.overlays.KomiToastState
 import zed.rainxch.core.presentation.components.overlays.rememberKomiToastState
 import zed.rainxch.core.presentation.components.scaffold.KomiScaffold
+import zed.rainxch.core.presentation.components.surfaces.KomiSurface
+import zed.rainxch.core.presentation.components.surfaces.KomiSurfaceElevation
+import zed.rainxch.core.presentation.components.text.KomiText
+import zed.rainxch.core.presentation.components.text.KomiTextRole
 import zed.rainxch.core.presentation.layout.withoutBottom
+import zed.rainxch.core.presentation.locals.LocalPersonality
 import zed.rainxch.core.presentation.utils.ObserveAsEvents
 import zed.rainxch.githubstore.core.presentation.res.Res
 import zed.rainxch.githubstore.core.presentation.res.home_chart_popular
@@ -39,6 +56,7 @@ import zed.rainxch.githubstore.core.presentation.res.home_masthead_subtitle
 import zed.rainxch.githubstore.core.presentation.res.home_masthead_title
 import zed.rainxch.home.presentation.components.RepositoryActionsSheet
 import zed.rainxch.home.presentation.model.ChartTab
+import zed.rainxch.home.presentation.model.SponsorBannerUi
 import zed.rainxch.home.presentation.model.toDiscoveryUi
 
 @Composable
@@ -135,6 +153,17 @@ private fun HomeScreen(
             onLoadMore = { onAction(HomeAction.OnLoadMore) },
             modifier = Modifier.padding(innerPadding.withoutBottom()),
         ) {
+            state.sponsorBanner?.let { banner ->
+                item(
+                    key = "sponsor_${banner.id}",
+                    span = StaggeredGridItemSpan.FullLine,
+                ) {
+                    SponsorBannerCard(
+                        banner = banner,
+                        onOpen = { uriHandler.openUri(banner.targetUrl) },
+                    )
+                }
+            }
             itemsIndexed(
                 items = state.repos,
                 key = { _, card -> "chart_${card.id}" },
@@ -206,3 +235,49 @@ private fun ChartTab.toFeed(): KomiRepoCardFeed =
         ChartTab.Releases -> KomiRepoCardFeed.Release
         ChartTab.Popular -> KomiRepoCardFeed.Popular
     }
+
+@Composable
+private fun SponsorBannerCard(
+    banner: SponsorBannerUi,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = LocalPersonality.current.colors
+    KomiSurface(
+        modifier = modifier.fillMaxWidth(),
+        elevation = KomiSurfaceElevation.Card,
+        contentPadding = PaddingValues(14.dp),
+        onClick = onOpen,
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                KomiText(
+                    text = banner.badge,
+                    role = KomiTextRole.Overline,
+                    color = colors.primary,
+                )
+                KomiButton(
+                    onClick = onOpen,
+                    label = banner.ctaLabel,
+                    variant = KomiButtonVariant.Tonal,
+                    size = KomiButtonSize.Sm,
+                )
+            }
+            Spacer(modifier = Modifier.height(6.dp))
+            KomiText(
+                text = banner.title,
+                role = KomiTextRole.CardTitle,
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            KomiText(
+                text = banner.tagline,
+                role = KomiTextRole.Body,
+                color = colors.onSurfaceVariant,
+            )
+        }
+    }
+}

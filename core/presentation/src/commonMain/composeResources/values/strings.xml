@@ -1,7 +1,7 @@
 <resources>
 
     <!-- Apps feature - App -->
-    <string name="app_name">Komi Store</string>
+    <string name="app_name">SuperHyperStore</string>
 
     <string name="navigate_back">Navigate back</string>
     <string name="check_for_updates">Check for updates</string>

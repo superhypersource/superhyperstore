@@ -1,12 +1,14 @@
 package zed.rainxch.core.data.superhyper
 
 import io.ktor.client.HttpClient
+import io.ktor.client.plugins.HttpRequestTimeoutException
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.isSuccess
-import kotlinx.coroutines.CancellationException
+import kotlinx.io.IOException
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import zed.rainxch.core.domain.superhyper.AdProvider
 import zed.rainxch.core.domain.superhyper.RuntimeTrack
@@ -73,18 +75,8 @@ class CdnSuperHyperRegistryRepository(
     private val json = Json { ignoreUnknownKeys = true }
 
     override suspend fun fetchCatalog(): Result<List<SuperHyperAppManifest>> =
-        try {
-            val response = httpClient.get("$registryBaseUrl/apps.json")
-            if (!response.status.isSuccess()) {
-                Result.failure(IllegalStateException("Registry HTTP ${response.status.value}"))
-            } else {
-                val decoded = json.decodeFromString<RegistryCatalogDto>(response.bodyAsText())
-                Result.success(decoded.apps.map { it.toDomain() })
-            }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            Result.failure(e)
+        fetchJson<RegistryCatalogDto>("$registryBaseUrl/apps.json").map { decoded ->
+            decoded.apps.map { it.toDomain() }
         }
 
     override suspend fun filterByRam(maxRamMb: Int): Result<List<SuperHyperAppManifest>> =
@@ -96,21 +88,25 @@ class CdnSuperHyperRegistryRepository(
         }
 
     override suspend fun fetchActiveSponsors(placement: String?): Result<List<SponsorSlot>> =
+        fetchJson<SponsorsFeedDto>("$registryBaseUrl/sponsors.json").map { decoded ->
+            decoded.slots
+                .filter { it.active && (placement == null || it.placement == placement) }
+                .map { it.toDomain() }
+        }
+
+    private suspend inline fun <reified T> fetchJson(url: String): Result<T> =
         try {
-            val response = httpClient.get("$registryBaseUrl/sponsors.json")
+            val response = httpClient.get(url)
             if (!response.status.isSuccess()) {
-                Result.failure(IllegalStateException("Sponsors HTTP ${response.status.value}"))
+                Result.failure(IllegalStateException("HTTP ${response.status.value}"))
             } else {
-                val decoded = json.decodeFromString<SponsorsFeedDto>(response.bodyAsText())
-                val active =
-                    decoded.slots
-                        .filter { it.active && (placement == null || it.placement == placement) }
-                        .map { it.toDomain() }
-                Result.success(active)
+                Result.success(json.decodeFromString<T>(response.bodyAsText()))
             }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
+        } catch (e: HttpRequestTimeoutException) {
+            Result.failure(e)
+        } catch (e: IOException) {
+            Result.failure(e)
+        } catch (e: SerializationException) {
             Result.failure(e)
         }
 
