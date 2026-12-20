@@ -62,6 +62,7 @@ import zed.rainxch.core.data.repository.UserSessionRepositoryImpl
 import zed.rainxch.core.data.services.BuildKonfigAppVersionInfo
 import zed.rainxch.core.data.services.DefaultDownloadOrchestrator
 import zed.rainxch.core.data.services.DefaultSystemInstallSerializer
+import zed.rainxch.core.data.superhyper.CdnSuperHyperRegistryRepository
 import zed.rainxch.core.domain.getPlatform
 import zed.rainxch.core.domain.logging.KomiStoreLogger
 import zed.rainxch.core.domain.model.settings.ProxyConfig
@@ -86,6 +87,8 @@ import zed.rainxch.core.domain.repository.SeenReposRepository
 import zed.rainxch.core.domain.repository.StarredRepository
 import zed.rainxch.core.domain.repository.TweaksRepository
 import zed.rainxch.core.domain.repository.UserSessionRepository
+import zed.rainxch.core.domain.superhyper.AdProvider
+import zed.rainxch.core.domain.superhyper.SuperHyperRegistryRepository
 import zed.rainxch.core.domain.system.AppVersionInfo
 import zed.rainxch.core.domain.system.DownloadOrchestrator
 import zed.rainxch.core.domain.system.ExternalAppScanner
@@ -332,6 +335,20 @@ val coreModule =
 
         single<SystemInstallSerializer> {
             DefaultSystemInstallSerializer()
+        }
+
+        single<CdnSuperHyperRegistryRepository> {
+            CdnSuperHyperRegistryRepository(
+                httpClient = get(qualifier = named("test")),
+            )
+        }
+
+        single<SuperHyperRegistryRepository> {
+            get<CdnSuperHyperRegistryRepository>()
+        }
+
+        single<AdProvider> {
+            get<CdnSuperHyperRegistryRepository>()
         }
     }
 
