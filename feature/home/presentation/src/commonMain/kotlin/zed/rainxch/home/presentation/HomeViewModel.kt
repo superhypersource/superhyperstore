@@ -36,6 +36,7 @@ import zed.rainxch.core.domain.repository.SeenReposRepository
 import zed.rainxch.core.domain.repository.StarredRepository
 import zed.rainxch.core.domain.repository.TweaksRepository
 import zed.rainxch.core.domain.repository.UserSessionRepository
+import zed.rainxch.core.domain.superhyper.AdProvider
 import zed.rainxch.core.domain.use_cases.SyncInstalledAppsUseCase
 import zed.rainxch.githubstore.core.presentation.res.Res
 import zed.rainxch.githubstore.core.presentation.res.failed_to_share_link
@@ -44,6 +45,7 @@ import zed.rainxch.githubstore.core.presentation.res.link_copied_to_clipboard
 import zed.rainxch.home.domain.repository.HomeRepository
 import zed.rainxch.home.presentation.model.ChartTab
 import zed.rainxch.home.presentation.model.HomeRepoCardUi
+import zed.rainxch.home.presentation.model.SponsorBannerUi
 import zed.rainxch.home.presentation.model.toHomeRepoCardUi
 
 class HomeViewModel(
@@ -59,6 +61,7 @@ class HomeViewModel(
     private val browseFilterStore: BrowseFilterStore,
     private val logger: KomiStoreLogger,
     private val shareManager: ShareManager,
+    private val adProvider: AdProvider,
 ) : ViewModel() {
     private class ChartCache {
         var repos: List<GithubRepoSummary> = emptyList()
@@ -100,6 +103,7 @@ class HomeViewModel(
                     observeBrowseFilter()
                     observeHideSeenEnabled()
                     observeRepoGridLayout()
+                    loadSponsorBanner()
                     loadChart(ChartTab.Trending, isRefresh = false)
                     hasLoadedInitialData = true
                 }
@@ -231,6 +235,33 @@ class HomeViewModel(
         viewModelScope.launch { _events.send(HomeEvent.OnScrollToListTop) }
         if (!cache.getValue(chart).loaded) {
             loadChart(chart, isRefresh = false)
+        }
+    }
+
+    private fun loadSponsorBanner() {
+        viewModelScope.launch {
+            adProvider
+                .fetchActiveSponsors("home_featured")
+                .onSuccess { slots ->
+                    val first = slots.firstOrNull()
+                    if (first != null) {
+                        _state.update {
+                            it.copy(
+                                sponsorBanner =
+                                    SponsorBannerUi(
+                                        id = first.id,
+                                        title = first.title,
+                                        tagline = first.tagline,
+                                        ctaLabel = first.ctaLabel,
+                                        targetUrl = first.targetUrl,
+                                        badge = first.badge,
+                                    ),
+                            )
+                        }
+                    }
+                }.onFailure { error ->
+                    logger.debug("Sponsor feed unavailable: ${error.message}")
+                }
         }
     }
 
