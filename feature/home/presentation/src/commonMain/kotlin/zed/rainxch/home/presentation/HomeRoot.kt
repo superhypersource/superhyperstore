@@ -263,7 +263,7 @@ private fun SponsorBannerCard(
                 KomiButton(
                     onClick = onOpen,
                     label = banner.ctaLabel,
-                    variant = KomiButtonVariant.Secondary,
+                    variant = KomiButtonVariant.Tonal,
                     size = KomiButtonSize.Sm,
                 )
             }
