@@ -94,22 +94,28 @@ class RuntimeRouter(
         adapters.firstOrNull { type in it.supportedTypes }
 
     suspend fun launch(spec: RuntimeLaunchSpec): RuntimeState {
-        val adapter =
-            resolveAdapter(spec.artifactType)
-                ?: return RuntimeState.Error("Unsupported artifact: ${spec.artifactType}")
+        val adapter = resolveAdapter(spec.artifactType)
+        val pluginId = adapter?.requiredPluginId
+        return when {
+            adapter == null -> RuntimeState.Error("Unsupported artifact: ${spec.artifactType}")
+            pluginId != null && !adapter.isPluginInstalled() ->
+                RuntimeState.MissingPlugin(pluginId, estimatePluginSizeMb(pluginId))
+            else -> adapter.start(spec)
+        }
+    }
 
-        val pluginId = adapter.requiredPluginId
-        if (pluginId != null && !adapter.isPluginInstalled()) {
-            val sizeHint =
-                when (pluginId) {
-                    "runtime-proot-slm" -> 120
-                    "runtime-proot-linux" -> 180
-                    "runtime-wine-box64" -> 650
-                    else -> 50
-                }
-            return RuntimeState.MissingPlugin(pluginId, sizeHint)
+    private fun estimatePluginSizeMb(pluginId: String): Int =
+        when (pluginId) {
+            "runtime-proot-slm" -> SIZE_PROOT_SLM_MB
+            "runtime-proot-linux" -> SIZE_PROOT_LINUX_MB
+            "runtime-wine-box64" -> SIZE_WINE_BOX64_MB
+            else -> SIZE_DEFAULT_PLUGIN_MB
         }
 
-        return adapter.start(spec)
+    companion object {
+        private const val SIZE_PROOT_SLM_MB = 120
+        private const val SIZE_PROOT_LINUX_MB = 180
+        private const val SIZE_WINE_BOX64_MB = 650
+        private const val SIZE_DEFAULT_PLUGIN_MB = 50
     }
 }
