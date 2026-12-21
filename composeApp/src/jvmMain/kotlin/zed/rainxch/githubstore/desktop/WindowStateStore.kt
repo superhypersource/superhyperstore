@@ -44,12 +44,12 @@ object WindowStateStore {
         val dir =
             when {
                 DesktopOs.isMac -> {
-                    File(home, "Library/Application Support/Komi-Store")
+                    File(home, "Library/Application Support/SuperHyperStore")
                 }
 
                 DesktopOs.isWindows -> {
                     val appData = System.getenv("APPDATA")?.let(::File) ?: File(home, "AppData/Roaming")
-                    File(appData, "Komi-Store")
+                    File(appData, "SuperHyperStore")
                 }
 
                 else -> {
@@ -59,7 +59,7 @@ object WindowStateStore {
                             ?.takeIf { it.isNotBlank() }
                             ?.let(::File)
                             ?: File(home, ".config")
-                    File(xdg, "Komi-Store")
+                    File(xdg, "SuperHyperStore")
                 }
             }
         File(dir, FILE_NAME)

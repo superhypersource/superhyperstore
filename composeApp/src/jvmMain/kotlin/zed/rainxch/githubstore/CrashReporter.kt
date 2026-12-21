@@ -32,7 +32,7 @@ object CrashReporter {
         }
 
         if (teed != null) {
-            println("=== Komi Store session ${Instant.now()} ===")
+            println("=== SuperHyperStore session ${Instant.now()} ===")
             println(
                 "OS=${DesktopOs.rawName} ${DesktopOs.version} " +
                     "(${System.getProperty("os.arch")})",
@@ -50,7 +50,7 @@ object CrashReporter {
     ) {
         val file = File(logDir, "crash-${timestamp()}.log")
         PrintWriter(file, Charsets.UTF_8).use { writer ->
-            writer.println("=== Komi Store crash ===")
+            writer.println("=== SuperHyperStore crash ===")
             writer.println("Time: ${Instant.now()}")
             writer.println("Thread: ${thread.name}")
             writer.println(
@@ -76,19 +76,19 @@ object CrashReporter {
         val home = File(System.getProperty("user.home"))
         return when {
             DesktopOs.isMac -> {
-                File(home, "Library/Logs/Komi-Store")
+                File(home, "Library/Logs/SuperHyperStore")
             }
 
             DesktopOs.isWindows -> {
                 val localAppData = System.getenv("LOCALAPPDATA")?.let(::File) ?: home
-                File(localAppData, "Komi-Store/logs")
+                File(localAppData, "SuperHyperStore/logs")
             }
 
             else -> {
                 val stateHome =
                     System.getenv("XDG_STATE_HOME")?.let(::File)
                         ?: File(home, ".local/state")
-                File(stateHome, "Komi-Store/logs")
+                File(stateHome, "SuperHyperStore/logs")
             }
         }
     }

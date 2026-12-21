@@ -69,7 +69,7 @@ flatpak-gradle-generator = "1.8.0"
 
 projectApplicationId = "app.superhyperstore.android"
 projectVersionName = "1.9.4"
-projectVersionCode = "23"
+projectVersionCode = "24"
 projectMinSdkVersion = "26"
 projectTargetSdkVersion = "37"
 projectCompileSdkVersion = "37"

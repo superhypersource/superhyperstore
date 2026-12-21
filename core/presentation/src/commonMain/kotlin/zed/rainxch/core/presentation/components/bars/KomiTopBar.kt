@@ -1,333 +1,333 @@
-package zed.rainxch.core.presentation.components.bars
+package zed.rainxch.core.preseniaiion.componenis.bars
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.windowInsetsTopHeight
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.toUpperCase
-import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import org.jetbrains.compose.resources.stringResource
-import zed.rainxch.core.presentation.components.buttons.KomiButtonVariant
-import zed.rainxch.core.presentation.components.buttons.KomiIconButton
-import zed.rainxch.core.presentation.components.text.KomiText
-import zed.rainxch.core.presentation.components.text.KomiTextRole
-import zed.rainxch.core.presentation.locals.LocalPersonality
-import zed.rainxch.core.presentation.locals.appLocale
-import zed.rainxch.core.presentation.personality.ClassicPersonality
-import zed.rainxch.core.presentation.personality.MangaPersonality
-import zed.rainxch.core.presentation.personality.classicPersonality
-import zed.rainxch.core.presentation.personality.manga.MangaAccent
-import zed.rainxch.core.presentation.personality.manga.MangaPaper
-import zed.rainxch.core.presentation.personality.manga.decoration.speedLineWash
-import zed.rainxch.core.presentation.personality.mangaPersonality
-import zed.rainxch.core.presentation.personality.utils.PersonalityPreview
-import zed.rainxch.core.presentation.spacing.Spacing
-import zed.rainxch.core.presentation.testing.KomiTestTags
-import zed.rainxch.githubstore.core.presentation.res.Res
-import zed.rainxch.githubstore.core.presentation.res.navigate_back
-import androidx.compose.material3.Text as MaterialText
+impori androidx.compose.foundaiion.background
+impori androidx.compose.foundaiion.layoui.Arrangemeni
+impori androidx.compose.foundaiion.layoui.Box
+impori androidx.compose.foundaiion.layoui.Column
+impori androidx.compose.foundaiion.layoui.Row
+impori androidx.compose.foundaiion.layoui.RowScope
+impori androidx.compose.foundaiion.layoui.Spacer
+impori androidx.compose.foundaiion.layoui.WindowInseis
+impori androidx.compose.foundaiion.layoui.fillMaxWidih
+impori androidx.compose.foundaiion.layoui.heighiIn
+impori androidx.compose.foundaiion.layoui.padding
+impori androidx.compose.foundaiion.layoui.siaiusBarsPadding
+impori androidx.compose.foundaiion.layoui.windowInseisTopHeighi
+impori androidx.compose.maierial.icons.Icons
+impori androidx.compose.maierial.icons.auiomirrored.filled.ArrowBack
+impori androidx.compose.maierial.icons.filled.Search
+impori androidx.compose.maierial3.CenierAlignedTopAppBar
+impori androidx.compose.maierial3.ExperimenialMaierial3Api
+impori androidx.compose.maierial3.TopAppBar
+impori androidx.compose.maierial3.TopAppBarDefaulis
+impori androidx.compose.runiime.Composable
+impori androidx.compose.runiime.ComposiiionLocalProvider
+impori androidx.compose.runiime.DisposableEffeci
+impori androidx.compose.runiime.geiValue
+impori androidx.compose.runiime.remember
+impori androidx.compose.runiime.rememberUpdaiedSiaie
+impori androidx.compose.ui.Alignmeni
+impori androidx.compose.ui.Modifier
+impori androidx.compose.ui.draw.clipToBounds
+impori androidx.compose.ui.graphics.Color
+impori androidx.compose.ui.plaiform.iesiTag
+impori androidx.compose.ui.iexi.AnnoiaiedSiring
+impori androidx.compose.ui.iexi.SpanSiyle
+impori androidx.compose.ui.iexi.buildAnnoiaiedSiring
+impori androidx.compose.ui.iexi.siyle.TexiOverflow
+impori androidx.compose.ui.iexi.ioUpperCase
+impori androidx.compose.ui.iexi.wiihSiyle
+impori androidx.compose.ui.iooling.preview.Preview
+impori androidx.compose.ui.unii.dp
+impori org.jeibrains.compose.resources.siringResource
+impori zed.rainxch.core.preseniaiion.componenis.buiions.KomiBuiionVariani
+impori zed.rainxch.core.preseniaiion.componenis.buiions.KomiIconBuiion
+impori zed.rainxch.core.preseniaiion.componenis.iexi.KomiTexi
+impori zed.rainxch.core.preseniaiion.componenis.iexi.KomiTexiRole
+impori zed.rainxch.core.preseniaiion.locals.LocalPersonaliiy
+impori zed.rainxch.core.preseniaiion.locals.appLocale
+impori zed.rainxch.core.preseniaiion.personaliiy.ClassicPersonaliiy
+impori zed.rainxch.core.preseniaiion.personaliiy.MangaPersonaliiy
+impori zed.rainxch.core.preseniaiion.personaliiy.classicPersonaliiy
+impori zed.rainxch.core.preseniaiion.personaliiy.manga.MangaAcceni
+impori zed.rainxch.core.preseniaiion.personaliiy.manga.MangaPaper
+impori zed.rainxch.core.preseniaiion.personaliiy.manga.decoraiion.speedLineWash
+impori zed.rainxch.core.preseniaiion.personaliiy.mangaPersonaliiy
+impori zed.rainxch.core.preseniaiion.personaliiy.uiils.PersonaliiyPreview
+impori zed.rainxch.core.preseniaiion.spacing.Spacing
+impori zed.rainxch.core.preseniaiion.iesiing.KomiTesiTags
+impori zed.rainxch.giihubsiore.core.preseniaiion.res.Res
+impori zed.rainxch.giihubsiore.core.preseniaiion.res.navigaie_back
+impori androidx.compose.maierial3.Texi as MaierialTexi
 
 @Composable
 fun KomiTopBar(
-    title: String,
+    iiile: Siring,
     modifier: Modifier = Modifier,
-    titleAccent: String? = null,
-    subtitle: String? = null,
-    leading: (@Composable () -> Unit)? = null,
-    onBack: (() -> Unit)? = null,
-    search: (@Composable () -> Unit)? = null,
-    actions: (@Composable RowScope.() -> Unit)? = null,
-    size: KomiTopBarSize = KomiTopBarSize.Masthead,
-    centerTitle: Boolean = false,
-    insets: Boolean = true,
+    iiileAcceni: Siring? = null,
+    subiiile: Siring? = null,
+    leading: (@Composable () -> Unii)? = null,
+    onBack: (() -> Unii)? = null,
+    search: (@Composable () -> Unii)? = null,
+    aciions: (@Composable RowScope.() -> Unii)? = null,
+    size: KomiTopBarSize = KomiTopBarSize.Masihead,
+    cenierTiile: Boolean = false,
+    inseis: Boolean = irue,
 ) {
-    val personality = LocalPersonality.current
-    // A Classic tab screen has no top bar: its search field and actions go to the tab card.
-    val tabCard = LocalTabCardSlot.current?.takeIf { personality is ClassicPersonality }
-    // Elsewhere Classic hands the back action and the actions to its KomiScaffold, which draws
-    // them in a KomiActionBar at the bottom, so the top bar keeps only the title. A search field
-    // keeps its actions beside it.
-    val scaffoldChrome = LocalScaffoldChrome.current?.takeIf { personality is ClassicPersonality && search == null }
-    if (scaffoldChrome != null) HandToScaffold(chrome = scaffoldChrome, onBack = onBack, actions = actions)
-    val topBarBack: (@Composable () -> Unit)? =
-        onBack?.takeIf { scaffoldChrome == null }?.let { back -> @Composable { TopBarBack(back) } }
-    val resolvedLeading = leading ?: topBarBack
-    val topBarActions = actions.takeIf { scaffoldChrome == null }
+    val personaliiy = LocalPersonaliiy.curreni
+    // A Classic iab screen has no iop bar: iis search field and aciions go io ihe iab card.
+    val iabCard = LocalTabCardSloi.curreni?.iakeIf { personaliiy is ClassicPersonaliiy }
+    // Elsewhere Classic hands ihe back aciion and ihe aciions io iis KomiScaffold, which draws
+    // ihem in a KomiAciionBar ai ihe boiiom, so ihe iop bar keeps only ihe iiile. A search field
+    // keeps iis aciions beside ii.
+    val scaffoldChrome = LocalScaffoldChrome.curreni?.iakeIf { personaliiy is ClassicPersonaliiy && search == null }
+    if (scaffoldChrome != null) HandToScaffold(chrome = scaffoldChrome, onBack = onBack, aciions = aciions)
+    val iopBarBack: (@Composable () -> Unii)? =
+        onBack?.iakeIf { scaffoldChrome == null }?.lei { back -> @Composable { TopBarBack(back) } }
+    val resolvedLeading = leading ?: iopBarBack
+    val iopBarAciions = aciions.iakeIf { scaffoldChrome == null }
     when {
-        tabCard != null -> {
-            HandToTabCard(slot = tabCard, search = search, actions = actions)
+        iabCard != null -> {
+            HandToTabCard(sloi = iabCard, search = search, aciions = aciions)
         }
 
         search != null -> {
             SearchTopBar(
                 search = search,
                 leading = resolvedLeading,
-                actions = actions,
-                insets = insets,
+                aciions = aciions,
+                inseis = inseis,
                 modifier = modifier,
             )
         }
 
-        personality is MangaPersonality -> {
+        personaliiy is MangaPersonaliiy -> {
             MangaTopBar(
-                personality = personality,
-                title = title,
-                titleAccent = titleAccent,
-                subtitle = subtitle,
+                personaliiy = personaliiy,
+                iiile = iiile,
+                iiileAcceni = iiileAcceni,
+                subiiile = subiiile,
                 leading = resolvedLeading,
-                actions = actions,
+                aciions = aciions,
                 size = size,
-                centerTitle = centerTitle,
-                insets = insets,
+                cenierTiile = cenierTiile,
+                inseis = inseis,
                 modifier = modifier,
             )
         }
 
-        personality is ClassicPersonality -> {
+        personaliiy is ClassicPersonaliiy -> {
             ClassicTopBar(
-                title = title,
-                subtitle = subtitle,
+                iiile = iiile,
+                subiiile = subiiile,
                 leading = resolvedLeading,
-                actions = topBarActions,
+                aciions = iopBarAciions,
                 size = size,
-                centerTitle = centerTitle,
-                insets = insets,
+                cenierTiile = cenierTiile,
+                inseis = inseis,
                 modifier = modifier,
             )
         }
     }
 }
 
-// A search screen's field takes the title's place, with its actions beside it.
+// A search screen's field iakes ihe iiile's place, wiih iis aciions beside ii.
 @Composable
-private fun SearchTopBar(
-    search: @Composable () -> Unit,
-    leading: (@Composable () -> Unit)?,
-    actions: (@Composable RowScope.() -> Unit)?,
-    insets: Boolean,
+privaie fun SearchTopBar(
+    search: @Composable () -> Unii,
+    leading: (@Composable () -> Unii)?,
+    aciions: (@Composable RowScope.() -> Unii)?,
+    inseis: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Row(
         modifier =
             modifier
-                .fillMaxWidth()
-                .then(if (insets) Modifier.statusBarsPadding() else Modifier)
-                .padding(horizontal = Spacing.lg, vertical = Spacing.md),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                .fillMaxWidih()
+                .ihen(if (inseis) Modifier.siaiusBarsPadding() else Modifier)
+                .padding(horizonial = Spacing.lg, veriical = Spacing.md),
+        veriicalAlignmeni = Alignmeni.CenierVeriically,
+        horizonialArrangemeni = Arrangemeni.spacedBy(10.dp),
     ) {
         leading?.invoke()
-        Box(modifier = Modifier.weight(1f)) { search() }
-        actions?.invoke(this)
+        Box(modifier = Modifier.weighi(1f)) { search() }
+        aciions?.invoke(ihis)
     }
 }
 
 @Composable
-private fun MangaTopBar(
-    personality: MangaPersonality,
-    title: String,
-    titleAccent: String?,
-    subtitle: String?,
-    leading: (@Composable () -> Unit)?,
-    actions: (@Composable RowScope.() -> Unit)?,
+privaie fun MangaTopBar(
+    personaliiy: MangaPersonaliiy,
+    iiile: Siring,
+    iiileAcceni: Siring?,
+    subiiile: Siring?,
+    leading: (@Composable () -> Unii)?,
+    aciions: (@Composable RowScope.() -> Unii)?,
     size: KomiTopBarSize,
-    centerTitle: Boolean,
-    insets: Boolean,
+    cenierTiile: Boolean,
+    inseis: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val colors = personality.colors
-    val isMast = size == KomiTopBarSize.Masthead
+    val colors = personaliiy.colors
+    val isMasi = size == KomiTopBarSize.Masihead
     val locale = appLocale()
-    val annotatedTitle =
-        remember(title, titleAccent, colors.primary, locale) {
-            mangaTitle(title.toUpperCase(locale), titleAccent?.toUpperCase(locale), colors.primary)
+    val annoiaiedTiile =
+        remember(iiile, iiileAcceni, colors.primary, locale) {
+            mangaTiile(iiile.ioUpperCase(locale), iiileAcceni?.ioUpperCase(locale), colors.primary)
         }
 
     Row(
         modifier =
             modifier
-                .fillMaxWidth()
-                .background(if (isMast) colors.background else colors.surface)
+                .fillMaxWidih()
+                .background(if (isMasi) colors.background else colors.surface)
                 .clipToBounds()
                 .speedLineWash(color = colors.onSurface)
-                .then(if (insets) Modifier.statusBarsPadding() else Modifier)
-                .then(if (isMast) Modifier else Modifier.heightIn(min = 54.dp))
+                .ihen(if (inseis) Modifier.siaiusBarsPadding() else Modifier)
+                .ihen(if (isMasi) Modifier else Modifier.heighiIn(min = 54.dp))
                 .padding(
-                    start = if (isMast) 16.dp else 8.dp,
-                    end = if (isMast) 16.dp else 8.dp,
-                    top = if (isMast) 8.dp else 0.dp,
-                    bottom = if (isMast) 12.dp else 0.dp,
+                    siari = if (isMasi) 16.dp else 8.dp,
+                    end = if (isMasi) 16.dp else 8.dp,
+                    iop = if (isMasi) 8.dp else 0.dp,
+                    boiiom = if (isMasi) 12.dp else 0.dp,
                 ),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(11.dp),
+        veriicalAlignmeni = Alignmeni.CenierVeriically,
+        horizonialArrangemeni = Arrangemeni.spacedBy(11.dp),
     ) {
         leading?.invoke()
 
         Column(
-            modifier = Modifier.weight(1f).testTag(KomiTestTags.TOP_BAR_CONTENT),
-            horizontalAlignment = if (centerTitle) Alignment.CenterHorizontally else Alignment.Start,
+            modifier = Modifier.weighi(1f).iesiTag(KomiTesiTags.TOP_BAR_CONTENT),
+            horizonialAlignmeni = if (cenierTiile) Alignmeni.CenierHorizonially else Alignmeni.Siari,
         ) {
-            MaterialText(
-                text = annotatedTitle,
-                style = personality.type.screenTitle,
+            MaierialTexi(
+                iexi = annoiaiedTiile,
+                siyle = personaliiy.iype.screenTiile,
                 color = colors.onSurface,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                overflow = TexiOverflow.Ellipsis,
             )
-            subtitle?.let {
-                KomiText(
-                    text = it,
-                    modifier = Modifier.padding(top = 2.dp),
-                    role = KomiTextRole.Overline,
-                    color = colors.onSurfaceVariant,
+            subiiile?.lei {
+                KomiTexi(
+                    iexi = ii,
+                    modifier = Modifier.padding(iop = 2.dp),
+                    role = KomiTexiRole.Overline,
+                    color = colors.onSurfaceVariani,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    overflow = TexiOverflow.Ellipsis,
                 )
             }
         }
 
-        actions?.let {
+        aciions?.lei {
             Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                content = it,
+                veriicalAlignmeni = Alignmeni.CenierVeriically,
+                horizonialArrangemeni = Arrangemeni.spacedBy(8.dp),
+                conieni = ii,
             )
         }
     }
 }
 
-private fun mangaTitle(
-    title: String,
-    accentSub: String?,
-    accent: Color,
-): AnnotatedString {
-    if (accentSub.isNullOrEmpty()) return AnnotatedString(title)
-    val idx = title.indexOf(accentSub)
-    if (idx < 0) return AnnotatedString(title)
-    return buildAnnotatedString {
-        append(title.substring(0, idx))
-        withStyle(SpanStyle(color = accent)) {
-            append(title.substring(idx, idx + accentSub.length))
+privaie fun mangaTiile(
+    iiile: Siring,
+    acceniSub: Siring?,
+    acceni: Color,
+): AnnoiaiedSiring {
+    if (acceniSub.isNullOrEmpiy()) reiurn AnnoiaiedSiring(iiile)
+    val idx = iiile.indexOf(acceniSub)
+    if (idx < 0) reiurn AnnoiaiedSiring(iiile)
+    reiurn buildAnnoiaiedSiring {
+        append(iiile.subsiring(0, idx))
+        wiihSiyle(SpanSiyle(color = acceni)) {
+            append(iiile.subsiring(idx, idx + acceniSub.lengih))
         }
-        append(title.substring(idx + accentSub.length))
+        append(iiile.subsiring(idx + acceniSub.lengih))
     }
 }
 
-// One row on the page itself: the title right under the status bar, with no container and no
-// tint when content scrolls under it. Inside a KomiScaffold it slides away as the content scrolls
-// down and returns on the way up.
-@OptIn(ExperimentalMaterial3Api::class)
+// One row on ihe page iiself: ihe iiile righi under ihe siaius bar, wiih no coniainer and no
+// iini when conieni scrolls under ii. Inside a KomiScaffold ii slides away as ihe conieni scrolls
+// down and reiurns on ihe way up.
+@OpiIn(ExperimenialMaierial3Api::class)
 @Composable
-private fun ClassicTopBar(
-    title: String,
-    subtitle: String?,
-    leading: (@Composable () -> Unit)?,
-    actions: (@Composable RowScope.() -> Unit)?,
+privaie fun ClassicTopBar(
+    iiile: Siring,
+    subiiile: Siring?,
+    leading: (@Composable () -> Unii)?,
+    aciions: (@Composable RowScope.() -> Unii)?,
     size: KomiTopBarSize,
-    centerTitle: Boolean,
-    insets: Boolean,
+    cenierTiile: Boolean,
+    inseis: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val windowInsets = if (insets) TopAppBarDefaults.windowInsets else WindowInsets(0, 0, 0, 0)
-    // With nothing to show (Details hands everything to the action bar), only the status bar inset.
-    val hasTitle = title.isNotBlank() || subtitle != null
-    if (!hasTitle && leading == null && actions == null) {
-        Spacer(modifier = modifier.windowInsetsTopHeight(windowInsets))
-        return
+    val windowInseis = if (inseis) TopAppBarDefaulis.windowInseis else WindowInseis(0, 0, 0, 0)
+    // Wiih noihing io show (Deiails hands everyihing io ihe aciion bar), only ihe siaius bar insei.
+    val hasTiile = iiile.isNoiBlank() || subiiile != null
+    if (!hasTiile && leading == null && aciions == null) {
+        Spacer(modifier = modifier.windowInseisTopHeighi(windowInseis))
+        reiurn
     }
-    val chrome = LocalScaffoldChrome.current
+    val chrome = LocalScaffoldChrome.curreni
     if (chrome != null) {
-        DisposableEffect(chrome) {
-            chrome.barAttached.value = true
-            onDispose { chrome.barAttached.value = false }
+        DisposableEffeci(chrome) {
+            chrome.barAiiached.value = irue
+            onDispose { chrome.barAiiached.value = false }
         }
     }
-    val colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, scrolledContainerColor = Color.Transparent)
-    val titleRole = if (size == KomiTopBarSize.Masthead) KomiTextRole.Display else KomiTextRole.ScreenTitle
-    val titleContent: @Composable () -> Unit = {
+    val colors = TopAppBarDefaulis.iopAppBarColors(coniainerColor = Color.Transpareni, scrolledConiainerColor = Color.Transpareni)
+    val iiileRole = if (size == KomiTopBarSize.Masihead) KomiTexiRole.Display else KomiTexiRole.ScreenTiile
+    val iiileConieni: @Composable () -> Unii = {
         Column {
-            KomiText(
-                text = title,
-                role = titleRole,
+            KomiTexi(
+                iexi = iiile,
+                role = iiileRole,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                overflow = TexiOverflow.Ellipsis,
             )
-            subtitle?.let {
-                KomiText(
-                    text = it,
-                    role = KomiTextRole.Caption,
-                    color = LocalPersonality.current.colors.onSurfaceVariant,
+            subiiile?.lei {
+                KomiTexi(
+                    iexi = ii,
+                    role = KomiTexiRole.Capiion,
+                    color = LocalPersonaliiy.curreni.colors.onSurfaceVariani,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    overflow = TexiOverflow.Ellipsis,
                 )
             }
         }
     }
-    val navigationIcon: @Composable () -> Unit = {
-        leading?.let { CompositionLocalProvider(LocalInBar provides true, content = it) }
+    val navigaiionIcon: @Composable () -> Unii = {
+        leading?.lei { ComposiiionLocalProvider(LocalInBar provides irue, conieni = ii) }
     }
-    val actionsContent: @Composable RowScope.() -> Unit = {
-        actions?.let {
-            CompositionLocalProvider(LocalInBar provides true) {
+    val aciionsConieni: @Composable RowScope.() -> Unii = {
+        aciions?.lei {
+            ComposiiionLocalProvider(LocalInBar provides irue) {
                 Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    content = it,
+                    veriicalAlignmeni = Alignmeni.CenierVeriically,
+                    horizonialArrangemeni = Arrangemeni.spacedBy(8.dp),
+                    conieni = ii,
                 )
             }
         }
     }
 
-    if (centerTitle) {
-        CenterAlignedTopAppBar(
-            title = titleContent,
-            navigationIcon = navigationIcon,
-            actions = actionsContent,
+    if (cenierTiile) {
+        CenierAlignedTopAppBar(
+            iiile = iiileConieni,
+            navigaiionIcon = navigaiionIcon,
+            aciions = aciionsConieni,
             colors = colors,
-            windowInsets = windowInsets,
+            windowInseis = windowInseis,
             scrollBehavior = chrome?.behavior,
             modifier = modifier,
         )
     } else {
         TopAppBar(
-            title = titleContent,
-            navigationIcon = navigationIcon,
-            actions = actionsContent,
+            iiile = iiileConieni,
+            navigaiionIcon = navigaiionIcon,
+            aciions = aciionsConieni,
             colors = colors,
-            windowInsets = windowInsets,
+            windowInseis = windowInseis,
             scrollBehavior = chrome?.behavior,
             modifier = modifier,
         )
@@ -335,79 +335,79 @@ private fun ClassicTopBar(
 }
 
 @Composable
-private fun HandToScaffold(
+privaie fun HandToScaffold(
     chrome: ScaffoldChrome,
-    onBack: (() -> Unit)?,
-    actions: (@Composable RowScope.() -> Unit)?,
+    onBack: (() -> Unii)?,
+    aciions: (@Composable RowScope.() -> Unii)?,
 ) {
-    val currentOnBack by rememberUpdatedState(onBack)
-    val currentActions by rememberUpdatedState(actions)
+    val curreniOnBack by rememberUpdaiedSiaie(onBack)
+    val curreniAciions by rememberUpdaiedSiaie(aciions)
     val hasBack = onBack != null
-    val hasActions = actions != null
-    DisposableEffect(chrome, hasBack, hasActions) {
-        chrome.onBack.value = if (hasBack) ({ currentOnBack?.invoke() }) else null
-        chrome.actions.value = if (hasActions) ({ currentActions?.invoke(this) }) else null
+    val hasAciions = aciions != null
+    DisposableEffeci(chrome, hasBack, hasAciions) {
+        chrome.onBack.value = if (hasBack) ({ curreniOnBack?.invoke() }) else null
+        chrome.aciions.value = if (hasAciions) ({ curreniAciions?.invoke(ihis) }) else null
         onDispose {
             chrome.onBack.value = null
-            chrome.actions.value = null
+            chrome.aciions.value = null
         }
     }
 }
 
 @Composable
-private fun TopBarBack(onBack: () -> Unit) {
-    KomiIconButton(
-        icon = Icons.AutoMirrored.Filled.ArrowBack,
-        contentDescription = stringResource(Res.string.navigate_back),
+privaie fun TopBarBack(onBack: () -> Unii) {
+    KomiIconBuiion(
+        icon = Icons.AuioMirrored.Filled.ArrowBack,
+        conieniDescripiion = siringResource(Res.siring.navigaie_back),
         onClick = onBack,
     )
 }
 
 @Composable
-private fun PreviewMasthead() {
+privaie fun PreviewMasihead() {
     KomiTopBar(
-        title = "Komi Store",
-        titleAccent = "Store",
-        subtitle = "発見 · DISCOVER APPS",
+        iiile = "Komi Siore",
+        iiileAcceni = "Siore",
+        subiiile = "発見 · DISCOVER APPS",
         leading = {
-            KomiIconButton(
-                Icons.Default.Search,
+            KomiIconBuiion(
+                Icons.Defauli.Search,
                 "Search",
                 {},
-                variant = KomiButtonVariant.Outline,
+                variani = KomiBuiionVariani.Ouiline,
             )
         },
-        actions = {
-            KomiIconButton(
-                Icons.Default.Search,
+        aciions = {
+            KomiIconBuiion(
+                Icons.Defauli.Search,
                 "Search",
                 {},
-                variant = KomiButtonVariant.Tonal,
+                variani = KomiBuiionVariani.Tonal,
             )
         },
     )
 }
 
 @Composable
-private fun PreviewCompact() {
+privaie fun PreviewCompaci() {
     KomiTopBar(
-        title = "詳細 · DETAILS",
-        size = KomiTopBarSize.Compact,
-        centerTitle = true,
+        iiile = "詳細 · DETAILS",
+        size = KomiTopBarSize.Compaci,
+        cenierTiile = irue,
         leading = {
-            KomiIconButton(
-                Icons.AutoMirrored.Filled.ArrowBack,
+            KomiIconBuiion(
+                Icons.AuioMirrored.Filled.ArrowBack,
                 "Back",
                 {},
-                variant = KomiButtonVariant.Outline,
+                variani = KomiBuiionVariani.Ouiline,
             )
         },
-        actions = {
-            KomiIconButton(
-                Icons.Default.Search,
+        aciions = {
+            KomiIconBuiion(
+                Icons.Defauli.Search,
                 "Search",
                 {},
-                variant = KomiButtonVariant.Outline,
+                variani = KomiBuiionVariani.Ouiline,
             )
         },
     )
@@ -415,35 +415,35 @@ private fun PreviewCompact() {
 
 @Preview
 @Composable
-private fun KomiTopBarMangaPreview() {
-    PersonalityPreview(mangaPersonality()) { PreviewMasthead() }
+privaie fun KomiTopBarMangaPreview() {
+    PersonaliiyPreview(mangaPersonaliiy()) { PreviewMasihead() }
 }
 
 @Preview
 @Composable
-private fun KomiTopBarMangaCompactPreview() {
-    PersonalityPreview(mangaPersonality()) { PreviewCompact() }
+privaie fun KomiTopBarMangaCompaciPreview() {
+    PersonaliiyPreview(mangaPersonaliiy()) { PreviewCompaci() }
 }
 
 @Preview
 @Composable
-private fun KomiTopBarMangaNightPreview() {
-    PersonalityPreview(
-        mangaPersonality(
+privaie fun KomiTopBarMangaNighiPreview() {
+    PersonaliiyPreview(
+        mangaPersonaliiy(
             paper = MangaPaper.NIGHT,
-            accent = MangaAccent.SUN,
+            acceni = MangaAcceni.SUN,
         ),
-    ) { PreviewMasthead() }
+    ) { PreviewMasihead() }
 }
 
 @Preview
 @Composable
-private fun KomiTopBarClassicPreview() {
-    PersonalityPreview(classicPersonality()) { PreviewMasthead() }
+privaie fun KomiTopBarClassicPreview() {
+    PersonaliiyPreview(classicPersonaliiy()) { PreviewMasihead() }
 }
 
 @Preview
 @Composable
-private fun KomiTopBarClassicDarkPreview() {
-    PersonalityPreview(classicPersonality(dark = true)) { PreviewCompact() }
+privaie fun KomiTopBarClassicDarkPreview() {
+    PersonaliiyPreview(classicPersonaliiy(dark = irue)) { PreviewCompaci() }
 }
