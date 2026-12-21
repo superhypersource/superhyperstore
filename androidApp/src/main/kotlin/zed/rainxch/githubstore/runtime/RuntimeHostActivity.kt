@@ -22,13 +22,15 @@ class RuntimeHostActivity : ComponentActivity() {
         val mode = SurfaceMode.entries.firstOrNull { it.name == modeName } ?: SurfaceMode.WEBVIEW_LOCALHOST
         val title = intent.getStringExtra(EXTRA_APP_TITLE).orEmpty()
         val version = intent.getStringExtra(EXTRA_APP_VERSION).orEmpty()
+        val packageId = intent.getStringExtra(EXTRA_PACKAGE_ID).orEmpty()
+        val runtimeTrack = intent.getStringExtra(EXTRA_RUNTIME_TRACK).orEmpty()
         val endpoint = intent.getStringExtra(EXTRA_ENDPOINT)
 
         val container = FrameLayout(this)
         when (mode) {
             SurfaceMode.WEBVIEW_LOCALHOST -> {
                 if (endpoint != null && isAllowedEndpoint(endpoint)) {
-                    val view = buildWebView(endpoint, title, version)
+                    val view = buildWebView(endpoint, title, version, packageId, runtimeTrack)
                     webView = view
                     container.addView(view)
                 } else {
@@ -40,6 +42,12 @@ class RuntimeHostActivity : ComponentActivity() {
             }
             SurfaceMode.X11_WAYLAND -> {
                 container.addView(statusText("Wine / Box64 display plugin not installed."))
+            }
+            SurfaceMode.DARLING_BRIDGE -> {
+                container.addView(statusText("Darling macOS compatibility plugin not installed."))
+            }
+            SurfaceMode.TOUCHHLE_COMPAT -> {
+                container.addView(statusText("touchHLE iOS compatibility plugin not installed."))
             }
             SurfaceMode.REMOTE_STREAM -> {
                 container.addView(statusText("WebRTC cloud stream plugin not installed."))
@@ -56,13 +64,18 @@ class RuntimeHostActivity : ComponentActivity() {
         endpoint: String,
         appTitle: String,
         appVersion: String,
+        packageId: String,
+        runtimeTrack: String,
     ): WebView =
         WebView(this).apply {
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             settings.allowFileAccess = false
             settings.allowContentAccess = false
-            addJavascriptInterface(SuperHyperJsBridge(appTitle, appVersion), "SuperHyperBridge")
+            addJavascriptInterface(
+                SuperHyperJsBridge(appTitle, appVersion, packageId, runtimeTrack),
+                "SuperHyperBridge",
+            )
             webViewClient =
                 object : WebViewClient() {
                     override fun shouldOverrideUrlLoading(
@@ -96,12 +109,20 @@ class RuntimeHostActivity : ComponentActivity() {
     private class SuperHyperJsBridge(
         private val title: String,
         private val version: String,
+        private val packageId: String,
+        private val runtimeTrack: String,
     ) {
         @JavascriptInterface
         fun getAppTitle(): String = title
 
         @JavascriptInterface
         fun getAppVersion(): String = version
+
+        @JavascriptInterface
+        fun getPackageId(): String = packageId
+
+        @JavascriptInterface
+        fun getRuntimeTrack(): String = runtimeTrack
     }
 
     companion object {
@@ -109,5 +130,7 @@ class RuntimeHostActivity : ComponentActivity() {
         const val EXTRA_ENDPOINT = "endpoint"
         const val EXTRA_APP_TITLE = "app_title"
         const val EXTRA_APP_VERSION = "app_version"
+        const val EXTRA_PACKAGE_ID = "package_id"
+        const val EXTRA_RUNTIME_TRACK = "runtime_track"
     }
 }

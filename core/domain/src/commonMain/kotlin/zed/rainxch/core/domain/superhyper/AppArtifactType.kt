@@ -10,6 +10,8 @@ enum class AppArtifactType(
     PYTHON_OR_SLM(setOf("py", "gguf", "onnx"), "runtime-proot-slm"),
     LINUX_BINARY(setOf("appimage", "sh", "elf"), "runtime-proot-linux"),
     WINDOWS_EXE(setOf("exe", "msi"), "runtime-wine-box64"),
+    MACOS_BUNDLE(setOf("dmg", "app"), "runtime-darling-arm64"),
+    IOS_IPA(setOf("ipa"), "runtime-touchhle"),
     CLOUD_STREAM(setOf("shscloud"), "runtime-webrtc"),
     ;
 
@@ -30,6 +32,8 @@ enum class RuntimeTrack(
     PROOT_LINUX("proot-linux"),
     LOCAL_SLM("local-slm"),
     WINE_BOX64("wine-box64"),
+    DARLING_ARM64("darling-arm64"),
+    TOUCHHLE_COMPAT("touchhle-compat"),
     ;
 
     companion object {
@@ -42,6 +46,8 @@ enum class SurfaceMode {
     WEBVIEW_LOCALHOST,
     TERMINAL_UI,
     X11_WAYLAND,
+    DARLING_BRIDGE,
+    TOUCHHLE_COMPAT,
     REMOTE_STREAM,
 }
 
@@ -116,6 +122,8 @@ class RuntimeRouter(
             "runtime-proot-slm" -> SIZE_PROOT_SLM_MB
             "runtime-proot-linux" -> SIZE_PROOT_LINUX_MB
             "runtime-wine-box64" -> SIZE_WINE_BOX64_MB
+            "runtime-darling-arm64" -> SIZE_DARLING_MB
+            "runtime-touchhle" -> SIZE_TOUCHHLE_MB
             else -> SIZE_DEFAULT_PLUGIN_MB
         }
 
@@ -123,6 +131,8 @@ class RuntimeRouter(
         private const val SIZE_PROOT_SLM_MB = 120
         private const val SIZE_PROOT_LINUX_MB = 180
         private const val SIZE_WINE_BOX64_MB = 650
+        private const val SIZE_DARLING_MB = 160
+        private const val SIZE_TOUCHHLE_MB = 80
         private const val SIZE_DEFAULT_PLUGIN_MB = 50
     }
 }

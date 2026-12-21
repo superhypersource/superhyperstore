@@ -40,6 +40,11 @@ data class RegistryAppDto(
     @SerialName("max_apk_mb") val maxApkMb: Int? = null,
     @SerialName("token_mode") val tokenMode: String? = null,
     @SerialName("ai_runtime_required") val aiRuntimeRequired: String? = null,
+    @SerialName("source_platform") val sourcePlatform: String? = null,
+    @SerialName("quality_score") val qualityScore: Int? = null,
+    @SerialName("token_badge") val tokenBadge: String? = null,
+    @SerialName("ram_tier") val ramTier: String? = null,
+    @SerialName("hyper_keywords") val hyperKeywords: List<String> = emptyList(),
     val developer: RegistryDeveloperDto,
 )
 
@@ -128,6 +133,11 @@ class CdnSuperHyperRegistryRepository(
             maxApkMb = maxApkMb,
             tokenMode = tokenMode,
             aiRuntimeRequired = aiRuntimeRequired,
+            sourcePlatform = sourcePlatform,
+            qualityScore = qualityScore,
+            tokenBadge = tokenBadge,
+            ramTier = ramTier,
+            hyperKeywords = hyperKeywords,
             developer =
                 SuperHyperDeveloper(
                     github = developer.github,

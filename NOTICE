@@ -1,0 +1,18 @@
+SuperHyperStore
+Copyright 2026 Aemy Intelligence Labs / superhypersource contributors
+
+This product includes software derived from Komi Store (formerly GitHub Store):
+Repository: https://github.com/komi-store/komi-store
+Legacy Org: https://github.com/OpenHub-Store (archived July 3, 2026)
+License: Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
+
+Preserve all upstream copyright, patent, trademark, and attribution notices from
+komi-store/komi-store when redistributing source or binary builds.
+
+Changes in SuperHyperStore:
+- Added superhyper.json v0.2 / v1.0 manifest models and JSON Schema (Draft 2020-12)
+- Added Anti-Slop static quality scoring pipeline and CI release gate
+- Added CdnSuperHyperRegistryRepository & AdProvider (apps.json + sponsors.json)
+- Added UPI 0%-commission direct tipping URI builder (buildUpiPaymentUri)
+- Added RuntimeHostActivity and pluggable AppArtifactType / RuntimeRouter bridge
+  (native-android, webview-only, local-slm, proot-linux, wine-box64, darling-arm64, touchhle-compat)
