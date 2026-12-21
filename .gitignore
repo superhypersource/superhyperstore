@@ -47,3 +47,11 @@ roadmap/
 .claude/settings.local.json
 .claude/worktrees/
 .gradle-local/
+
+# Node / Next.js web app
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
