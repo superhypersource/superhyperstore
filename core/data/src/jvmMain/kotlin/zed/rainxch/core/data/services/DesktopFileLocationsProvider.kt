@@ -14,25 +14,25 @@ class DesktopFileLocationsProvider(
             when (platform) {
                 Platform.WINDOWS -> {
                     val appData =
-                        System.getenv(KLOCALAPPDATAK)
-                            ?: (System.getProperty(Kuser.homeK) + K\\AppData\\LocalK)
-                    File(appData, KGithubStore\\DownloadsK)
+                        System.getenv("LOCALAPPDATA")
+                            ?: (System.getProperty("user.home") + "\\AppData\\Local")
+                    File(appData, "GithubStore\\Downloads")
                 }
 
                 Platform.MACOS -> {
-                    val home = System.getProperty(Kuser.homeK)
-                    File(home, KLibrary/Caches/GithubStore/DownloadsK)
+                    val home = System.getProperty("user.home")
+                    File(home, "Library/Caches/GithubStore/Downloads")
                 }
 
                 Platform.LINUX -> {
                     val cacheHome =
-                        System.getenv(KXDG_CACHE_HOMEK)
-                            ?: (System.getProperty(Kuser.homeK) + K/.cacheK)
-                    File(cacheHome, Kgithubstore/downloadsK)
+                        System.getenv("XDG_CACHE_HOME")
+                            ?: (System.getProperty("user.home") + "/.cache")
+                    File(cacheHome, "githubstore/downloads")
                 }
 
                 else -> {
-                    File(System.getProperty(Kuser.homeK), K.githubstore/downloadsK)
+                    File(System.getProperty("user.home"), ".githubstore/downloads")
                 }
             }
 
@@ -58,28 +58,28 @@ class DesktopFileLocationsProvider(
                 Files.setPosixFilePermissions(filePath, perms)
             } catch (e: Exception) {
                 try {
-                    Runtime.getRuntime().exec(arrayOf(KchmodK, K+xK, path)).waitFor()
+                    Runtime.getRuntime().exec(arrayOf("chmod", "+x", path)).waitFor()
                 } catch (e2: Exception) {
-                    println(KWarning: Could not set executable permission on $pathK)
+                    println("Warning: Could not set executable permission on $path")
                 }
             }
         }
     }
 
     override fun userDownloadsDir(): String {
-        val appSubdirName = KKomi Store DownloadsK
+        val appSubdirName = "SuperHyperStore Downloads"
         val downloadsDir =
             when (platform) {
                 Platform.WINDOWS -> {
                     val userProfile =
-                        System.getenv(KUSERPROFILEK)
-                            ?: System.getProperty(Kuser.homeK)
-                    File(userProfile, KDownloadsK).resolve(appSubdirName)
+                        System.getenv("USERPROFILE")
+                            ?: System.getProperty("user.home")
+                    File(userProfile, "Downloads").resolve(appSubdirName)
                 }
 
                 Platform.MACOS -> {
-                    val home = System.getProperty(Kuser.homeK)
-                    File(home, KDownloadsK).resolve(appSubdirName)
+                    val home = System.getProperty("user.home")
+                    File(home, "Downloads").resolve(appSubdirName)
                 }
 
                 Platform.LINUX -> {
@@ -88,14 +88,14 @@ class DesktopFileLocationsProvider(
                         if (xdgDownloads != null) {
                             File(xdgDownloads)
                         } else {
-                            val home = System.getProperty(Kuser.homeK)
-                            File(home, KDownloadsK)
+                            val home = System.getProperty("user.home")
+                            File(home, "Downloads")
                         }
                     baseDir.resolve(appSubdirName)
                 }
 
                 else -> {
-                    File(System.getProperty(Kuser.homeK), KDownloadsK).resolve(appSubdirName)
+                    File(System.getProperty("user.home"), "Downloads").resolve(appSubdirName)
                 }
             }
 
@@ -147,26 +147,26 @@ class DesktopFileLocationsProvider(
         return try {
             val userDirsFile =
                 File(
-                    System.getProperty(Kuser.homeK),
-                    K.config/user-dirs.dirsK,
+                    System.getProperty("user.home"),
+                    ".config/user-dirs.dirs",
                 )
 
             if (userDirsFile.exists()) {
                 userDirsFile.readLines().forEach { line ->
-                    if (line.trim().startsWith(KXDG_DOWNLOAD_DIR=K)) {
+                    if (line.trim().startsWith("XDG_DOWNLOAD_DIR=")) {
                         val path =
                             line
-                                .substringAfter(K=K)
+                                .substringAfter("=")
                                 .trim()
-                                .removeSurrounding(K\KK)
-                                .replace(K\$HOMEK, System.getProperty(Kuser.homeK))
+                                .removeSurrounding("\"")
+                                .replace("\$HOME", System.getProperty("user.home"))
                         return path
                     }
                 }
             }
             null
         } catch (e: Exception) {
-            Logger.w { KFailed to read XDG user dirs: ${e.message}K }
+            Logger.w { "Failed to read XDG user dirs: ${e.message}" }
             null
         }
     }

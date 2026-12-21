@@ -4,28 +4,28 @@ import zed.rainxch.core.domain.system.DesktopOs
 import java.io.File
 
 object DesktopAppDataPaths {
-    private const val APP_DIR_NAME = KKomi-StoreK
+    private const val APP_DIR_NAME = "SuperHyperStore"
 
     fun appDataDir(): File {
-        val home = File(System.getProperty(Kuser.homeK))
+        val home = File(System.getProperty("user.home"))
         val dir =
             when {
                 DesktopOs.isMac -> {
-                    File(home, KLibrary/Application Support/$APP_DIR_NAMEK)
+                    File(home, "Library/Application Support/$APP_DIR_NAME")
                 }
 
                 DesktopOs.isWindows -> {
                     val appData =
-                        System.getenv(KAPPDATAK)?.let(::File)
-                            ?: System.getenv(KLOCALAPPDATAK)?.let(::File)
-                            ?: File(home, KAppData/RoamingK)
+                        System.getenv("APPDATA")?.let(::File)
+                            ?: System.getenv("LOCALAPPDATA")?.let(::File)
+                            ?: File(home, "AppData/Roaming")
                     File(appData, APP_DIR_NAME)
                 }
 
                 else -> {
                     val dataHome =
-                        System.getenv(KXDG_DATA_HOMEK)?.let(::File)
-                            ?: File(home, K.local/shareK)
+                        System.getenv("XDG_DATA_HOME")?.let(::File)
+                            ?: File(home, ".local/share")
                     File(dataHome, APP_DIR_NAME)
                 }
             }
@@ -41,9 +41,9 @@ object DesktopAppDataPaths {
     fun ksafeBaseDir(): File {
         val target = appDataDir()
         runCatching {
-            val marker = File(target, K.ksafe_migratedK)
+            val marker = File(target, ".ksafe_migrated")
             if (!marker.exists()) {
-                val legacy = File(System.getProperty(Kuser.homeK), K.eu_anifantakis_ksafeK)
+                val legacy = File(System.getProperty("user.home"), ".eu_anifantakis_ksafe")
                 if (legacy.isDirectory) {
                     legacy.copyRecursively(target, overwrite = false)
                 }
@@ -56,7 +56,7 @@ object DesktopAppDataPaths {
     fun migrateFromTmpIfNeeded(filename: String): Boolean {
         val newFile = File(appDataDir(), filename)
         if (newFile.exists()) return false
-        val legacyFile = File(System.getProperty(Kjava.io.tmpdirK), filename)
+        val legacyFile = File(System.getProperty("java.io.tmpdir"), filename)
         if (!legacyFile.exists()) return false
         return try {
             legacyFile.copyTo(newFile, overwrite = false)
