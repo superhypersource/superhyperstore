@@ -1,0 +1,82 @@
+name: Deploy WebView APK
+run-name: Deploy ${{ inputs.app_name }} (${{ inputs.source_repo }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_name:
+        description: "App name shown on the Android launcher"
+        required: true
+        type: string
+      start_url:
+        description: "HTTPS URL loaded by the WebView APK"
+        required: true
+        type: string
+      slug:
+        description: "Short lowercase identifier used for the package and release tag"
+        required: true
+        type: string
+      source_repo:
+        description: "GitHub repository being deployed (owner/repo)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-webapk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Java 21
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Build signed WebView APK
+        id: build
+        env:
+          APP_NAME: ${{ inputs.app_name }}
+          START_URL: ${{ inputs.start_url }}
+          SLUG: ${{ inputs.slug }}
+          SOURCE_REPO: ${{ inputs.source_repo }}
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          sed -i 's/\r$//' scripts/build-webapk.sh
+          chmod +x scripts/build-webapk.sh
+          bash scripts/build-webapk.sh
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.build.outputs.apk_name }}
+          path: ${{ steps.build.outputs.apk_path }}
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.build.outputs.release_tag }}
+          APK_PATH: ${{ steps.build.outputs.apk_path }}
+          APP_NAME: ${{ steps.build.outputs.safe_name }}
+          PACKAGE_NAME: ${{ steps.build.outputs.package_name }}
+          SOURCE_REPO: ${{ inputs.source_repo }}
+          START_URL: ${{ inputs.start_url }}
+        run: |
+          set -euo pipefail
+          notes="$(printf 'SuperHyperStore WebView APK\n\n- Source project: %s\n- Start URL: %s\n- Package: %s\n- Built from commit: %s\n- Signed with an ephemeral preview key; uninstall the previous build before installing a newer one.\n' "$SOURCE_REPO" "$START_URL" "$PACKAGE_NAME" "$GITHUB_SHA")"
+          gh release create "$RELEASE_TAG" "$APK_PATH" \
+            --title "$APP_NAME (Android APK)" \
+            --notes "$notes" \
+            --latest=false

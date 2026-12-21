@@ -8,11 +8,13 @@ import {
   Check,
   Compass,
   Cpu,
+  Flame,
   Layers,
   Moon,
   Network,
   PanelLeftClose,
   PanelLeftOpen,
+  Rocket,
   Search,
   Sun,
   TrendingUp,
@@ -36,8 +38,10 @@ const SIDEBAR_PLATFORMS: DiscoveryPlatform[] = [
 
 const NAV_ITEMS = [
   { href: "/", label: "Explore", icon: Compass },
+  { href: "/trending", label: "GitHub Trending", icon: Flame },
   { href: "/charts", label: "Top Charts", icon: TrendingUp },
   { href: "/you", label: "Library", icon: Bookmark },
+  { href: "/deploy", label: "Deploy", icon: Rocket },
   { href: "/merge", label: "Merge", icon: Layers },
   { href: "/org", label: "Org Hub", icon: Network },
   { href: "/search", label: "Search", icon: Search },
@@ -47,8 +51,9 @@ const NAV_ITEMS = [
 
 const MOBILE_NAV_ITEMS = [
   { href: "/", label: "Explore", icon: Compass },
+  { href: "/trending", label: "Trending", icon: Flame },
   { href: "/charts", label: "Charts", icon: TrendingUp },
-  { href: "/org", label: "Org Hub", icon: Network },
+  { href: "/deploy", label: "Deploy", icon: Rocket },
   { href: "/merge", label: "Merge", icon: Layers },
   { href: "/you", label: "Library", icon: Bookmark },
 ];

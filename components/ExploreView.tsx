@@ -110,7 +110,7 @@ export function ExploreView() {
       const effectiveCategory =
         chip === "Verified" || chip === "Litemode" ? "All" : chip;
       const qs = new URLSearchParams({
-        mode: liveTrending ? "feed" : "charts",
+        mode: liveTrending ? "trending" : "charts",
         sort: "stars",
         page: String(page),
         limit: "18",
@@ -243,6 +243,14 @@ export function ExploreView() {
           <span className="font-display text-base sm:text-lg tracking-wide truncate">
             LIVE GITHUB TRENDING
           </span>
+          <Link
+            href="/trending"
+            className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold whitespace-nowrap hover:underline"
+            style={{ color: "var(--primary)" }}
+          >
+            Open trending page
+            <ArrowRight className="w-3 h-3" />
+          </Link>
         </div>
 
         <button

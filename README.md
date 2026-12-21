@@ -19,6 +19,9 @@ Open-source app and AI module store built with **Next.js 15 (App Router)**, **Re
 ## Features
 
 - **Explore & Zero-Server CDN Registry (`/`)** — Live catalog from `https://superhypersource.github.io/superhyperstore-registry/apps.json` with RAM-tier filtering, zero-tracking `sponsors.json` banners, and open-source app discovery with platform and category filters.
+- **GitHub Trending (`/trending`)** — Live GitHub search for most-starred, rising, and active & popular open-source repositories, each opening a full SuperHyperStore app page with releases, APK downloads, and library features.
+- **GitHub Sign-in (`/login`)** — OAuth Device Flow using the built-in public client id (override with `GITHUB_CLIENT_ID`) stored in an encrypted httpOnly session cookie, plus personal access token fallback.
+- **Deploy Your Own Project (`/deploy`)** — Sign in with GitHub, pick a public repository you can push to, install an existing `.apk` release asset directly, or dispatch `deploy-web-apk.yml` to wrap your project's web URL into a signed WebView APK and download the release artifact.
 - **Organization Ecosystem Hub (`/org`)** — Connected landing page for all 9 `superhypersource` repositories with interactive dependency map, live GitHub releases/assets/SHA digests, direct APK downloads, and a copy-ready Setup & Quickstart guide.
 - **Merge Studio (`/merge`)** — Build and validate `superhyper.bundle/v1` manifests (`superhyper.json`) and export `.github/workflows/build-merged-apk.yml`.
 - **Top Charts (`/charts`)** — Ranked open-source releases sorted by stars, downloads, or recent updates across platforms.
@@ -45,6 +48,9 @@ All variables are optional; the app runs cleanly with defaults when omitted. See
 - `SUPERHYPER_REGISTRY_URL` — Override the GitHub Pages CDN registry URL
 - `KOMI_BACKEND_ORIGIN` — Override the upstream open-source store catalog API origin
 - `GITHUB_TOKEN` — Optional server-side GitHub token for higher API rate limits
+- `GITHUB_CLIENT_ID` — Override the OAuth Device Flow client id (defaults to the built-in SuperHyperStore app id)
+- `AUTH_SECRET` — 16+ character secret used to encrypt GitHub session and device-flow cookies (AES-256-GCM); set it in production to keep sessions valid across restarts
+- `DEPLOY_GITHUB_TOKEN` — Token that can dispatch `deploy-web-apk.yml` on `superhypersource/superhyperstore` (Actions read/write + Contents write); falls back to `GITHUB_TOKEN`
 
 ## License
 
