@@ -1,0 +1,300 @@
+[
+  {
+    "versionCode": 23,
+    "versionName": "1.9.4",
+    "releaseDate": "2026-10-23",
+    "showAsSheet": false,
+    "sections": [
+      {
+        "type": "NEW",
+        "bullets": [
+          "Share a diagnostic log and the latest crash report from Tweaks → Developer & diagnostics."
+        ]
+      },
+      {
+        "type": "FIXED",
+        "bullets": [
+          "App pages in Classic no longer freeze for installed apps.",
+          "README tables, like team and contributor grids, no longer show up as code.",
+          "Backup import skips apps that aren't on this phone instead of showing them as installed.",
+          "An empty release list is checked on GitHub before a repository shows \"No releases\".",
+          "The Update button shows right after an update check and opens on the new release.",
+          "Auto-translate now also covers release notes after you switch channel or app, or retry.",
+          "Direct GitHub is always offered in the download mirror list.",
+          "The signature check before an update stays on after an app is updated outside Komi Store.",
+          "Opening a repository with a very long release list, like sing-box, no longer crashes the app."
+        ]
+      }
+    ]
+  },
+  {
+    "versionCode": 22,
+    "versionName": "1.9.3",
+    "releaseDate": "2026-10-22",
+    "showAsSheet": true,
+    "sections": [
+      {
+        "type": "NEW",
+        "bullets": [
+          "Classic is rebuilt with Material 3 Expressive, with wallpaper colors on Android 12+ and app pages in each app's own icon colors.",
+          "Downloads resume after an interruption, keep running in the background, and pause separately from delete.",
+          "Install and track several apps that ship from the same repository, grouped together in your Library.",
+          "Hand APKs to a third-party installer such as InstallerX, pick your display's refresh rate, and find the fastest mirror from your device.",
+          "Traditional Chinese (繁體中文) is now available under Tweaks → Language."
+        ]
+      },
+      {
+        "type": "IMPROVED",
+        "bullets": [
+          "App pages open on a release your device can install, and show every platform the project ships.",
+          "Explore and Top Charts share one feed, with list or grid layout in Tweaks; Search opens from both.",
+          "Background update checks run every 12 hours on Android 12+, with far fewer requests."
+        ]
+      },
+      {
+        "type": "FIXED",
+        "bullets": [
+          "Updates are much more accurate: nightly and re-released builds are detected, and an app you already run is no longer offered.",
+          "On Desktop, upgrading no longer wipes the app's database.",
+          "A cancelled install no longer holds up the next one, and the default installer opens without an \"Open with\" chooser."
+        ]
+      }
+    ]
+  },
+  {
+    "versionCode": 21,
+    "versionName": "1.9.2",
+    "releaseDate": "2026-06-25",
+    "showAsSheet": true,
+    "sections": [
+      {
+        "type": "NEW",
+        "bullets": [
+          "New Explore tab — a fresh discovery feed of installable apps for your platform. It refreshes daily so there's always something new, and loads more as you scroll.",
+          "New Top Charts tab — see what's trending, just released, and most popular, ranked across the whole store."
+        ]
+      },
+      {
+        "type": "FIXED",
+        "bullets": [
+          "App downloads now auto-pick the build that matches your device's CPU (like aarch64) instead of defaulting to a larger universal APK.",
+          "Fixed GitHub sign-in on Windows — the desktop app now reliably opens and finishes login after you authorize in your browser.",
+          "Fixed the app not launching from the menu on some Linux setups (like Arch/KDE) caused by a mismatched desktop-shortcut name."
+        ]
+      }
+    ]
+  },
+  {
+    "versionCode": 20,
+    "versionName": "1.9.1",
+    "releaseDate": "2026-06-01",
+    "showAsSheet": true,
+    "sections": [
+      {
+        "type": "NEW",
+        "bullets": [
+          "Browse a repository's Issues without leaving the app — filter open or closed, see labels at a glance, and open full issue threads with comments, images, and Markdown.",
+          "New per-repository Security page — published security advisories with severity badges, plus the project's SECURITY.md policy rendered inline.",
+          "Sign in to interact directly — star a repo, comment on issues, open new issues, and react with 👍.",
+          "Browse a repository's Pull requests with open and closed filters.",
+          "Android home-screen shortcuts — long-press the app icon to jump straight to Search, your Library, Favourites, or Recently Viewed, and drag any of them out as a standalone launcher icon.",
+          "Import any GitHub user's starred repositories straight into your favourites — no sign-in needed. Open Favourites, tap the new person-plus icon, type a username, and add the repos you want.",
+          "You can now select and copy a repository's name, description, and stats on its detail page — long-press the text to copy it and look it up elsewhere.",
+          "Windows: a portable version is now available — unzip it and run Komi-Store.exe directly, with no installation needed.",
+          "Desktop: a richer top menu bar — new File and Go menus let you jump to Home, Search, Library, Favourites, or Recently Viewed, open settings, or quit, straight from the menu."
+        ]
+      },
+      {
+        "type": "FIXED",
+        "bullets": [
+          "Debian 12 / Ubuntu 22.04 can now install the .deb again — the package no longer demands the time64 'libasound2t64' / 'libpng16-16t64' libraries that only exist on Debian 13+, so a single .deb installs across every Debian generation.",
+          "Desktop sign-in no longer gets stuck on “Waiting for authorization…” — if the browser hand-off doesn't come back, it now times out so you can retry or switch to a device code or token.",
+          "Windows: “Open in Komi Store” links now reliably open the app — the githubstore:// handler is registered more robustly and re-registered after updates, so links no longer fail with “no application associated”.",
+          "macOS: the app no longer quits unexpectedly when you open your Profile or switch between windows."
+        ]
+      }
+    ]
+  },
+  {
+    "versionCode": 19,
+    "versionName": "1.9.0",
+    "releaseDate": "2026-05-23",
+    "showAsSheet": true,
+    "sections": [
+      {
+        "type": "NEW",
+        "bullets": [
+          "Design overhaul — new Geist typography, hero app header on Details, redesigned Home cards with platform glyphs, Apple-style menus, and a refreshed Library with an updates banner and a 'Ready to install' section.",
+          "Tablet two-pane layout — Home, Search, and Library keep the list on the left and open the repo on the right; drag the divider to resize.",
+          "Inner Details pages — About and What's New now slide in as dedicated screens with their own back action, and stay inside the right pane on tablet.",
+          "Real Apple and Tux icons for the macOS and Linux platform indicators across cards and lists.",
+          "Desktop remembers your last window size, position, and maximized state across launches; new windows open centered instead of in the top-left corner.",
+          "Linking an installed app now also matches against your starred repos — 'Scan GitHub Apps' surfaces repos you've starred as suggestions automatically, so you rarely need to paste a URL."
+        ]
+      },
+      {
+        "type": "FIXED",
+        "bullets": [
+          "Discovery cards now show every platform a repo ships installers for, not just the one whose endpoint listed it.",
+          "What's New tag row no longer wraps long release tags into a one-character-wide vertical date column.",
+          "Checksum mismatch when a mirror was active — fixed a race between mirror and direct downloads writing to the same destination file.",
+          "Windows 11 title bar now matches system dark mode instead of staying glaringly white.",
+          "Silent install via root now properly triggers the Magisk / KernelSU permission prompt on Android 14+ instead of immediately reporting 'No root'; the root path was rewritten on top of libsu.",
+          "Linking an installed app to a GitHub repo now immediately shows 'Update to X' when the installed version is older, instead of misleading 'Install vX' until the next update check.",
+          "Desktop side drawer now shows the actual Komi Store logo instead of a 'G' placeholder.",
+          "Desktop content width (Home, Details, Auth) now scales as a fraction of the window — Compact / Wide / Extra wide adapt to monitor size instead of being capped to fixed pixel widths.",
+          "Linux desktop no longer crashes on launch on glibc 2.42+ (Fedora 43, Ubuntu 26.04, Debian 13, Bazzite) — the AppImage, deb, rpm, and Arch builds now bypass the broken bundled launcher and start the JVM directly."
+        ]
+      }
+    ]
+  },
+  {
+    "versionCode": 18,
+    "versionName": "1.8.3",
+    "releaseDate": "2026-05-14",
+    "showAsSheet": true,
+    "sections": [
+      {
+        "type": "NEW",
+        "bullets": [
+          "Codeberg + Forgejo + Gitea support. Paste a Codeberg / Forgejo URL or add a self-hosted host under Tweaks → Network. Details, install, updates, search — all wired.",
+          "macOS install via Homebrew tap: `brew install --cask github-store`.",
+          "Sign in with GitHub uses the standard web flow — no 8-digit code.",
+          "All prefs + credentials AES-256-GCM encrypted via KSafe (hardware-backed Keystore on Android). Migrates on first launch.",
+          "Added fastly.jsdelivr.net mirror for throttled GitHub.",
+          "Joined Keep Android Open coalition — banner explains why."
+        ]
+      },
+      {
+        "type": "FIXED",
+        "bullets": [
+          "Platform chips on Details now open filtered Search (was no-op).",
+          "Android 12 keyboard search button works across Chinese IMEs.",
+          "Externally-linked repo shows banner on Details with one-tap unlink.",
+          "Sign-in opens device-code URL prefilled + copies paste-friendly code.",
+          "Android 16 / custom-ROM Settings + download crash — falls back to internal storage.",
+          "Magisk / KernelSU / APatch detection on Android 13+ (SELinux-masked probe).",
+          "Pinned-variant label refreshes — no stale beta/rc qualifiers.",
+          "README / release-notes keep scroll position across viewport disposal."
+        ]
+      },
+      {
+        "type": "IMPROVED",
+        "bullets": [
+          "Manual link sheet sorts by installer source (F-Droid / Obtainium first, system updates last) with source chip per app.",
+          "Smart match suggests ranked repos across GitHub + Codeberg + custom forges.",
+          "GFM alert callouts (Note / Tip / Important / Warning / Caution) render as tinted cards.",
+          "Emoji shortcodes — :rocket: → 🚀 (~250 covered).",
+          "SVG images render natively. Theme-aware images respect light/dark. Browser UA unblocks CDN-hotlinked badges.",
+          "Code blocks syntax-highlighted (Kotlin / Java / Python / JS/TS / Rust / Swift / C# / Ruby / Shell, theme-aware).",
+          "Markdown polish — HTML blockquotes + `<pre><code>` render, sub/superscript → unicode, HTML entities decoded.",
+          "Collapsible `<details>` render as tap-to-expand cards. Badge / button image rows flow inline.",
+          "Manual matching trusts your version — no re-download to verify.",
+          "Section-aware sort across library — Installed, Starred, Favourites each remember their own choice."
+        ]
+      }
+    ]
+  },
+  {
+    "versionCode": 17,
+    "versionName": "1.8.2",
+    "releaseDate": "2026-05-13",
+    "showAsSheet": true,
+    "sections": [
+      {
+        "type": "NEW",
+        "bullets": [
+          "Ignore updates per app — silence the update badge for any app you don't want to update.",
+          "Skip a specific update — dismiss a single release if it's a false-positive prompt; you'll be re-notified when a newer one lands.",
+          "Silent install via root — Magisk, KernelSU, and APatch users can now install without Shizuku or Dhizuku.",
+          "Search in Starred and Favourites — quickly filter long lists by repo name, owner, description, or language.",
+          "Self-owned ✓ badge — when you're signed in, repos you own get a verified checkmark on Home and Search cards.",
+          "Hide repository — long-press any repo card on Home or Search to hide it from discovery. The repo stays in your library if you have it installed.",
+          "Multi-OS release picker — toggle 'Show all platforms' on the asset picker to grab Android APKs from desktop or Linux .debs from your phone. Other-platform downloads open in your browser to save for transfer."
+        ]
+      },
+      {
+        "type": "FIXED",
+        "bullets": [
+          "Uninstalled apps now disappear from the tracked list right away, even when removed from system Settings.",
+          "Better version detection — releases that share a numeric version but ship distinct build artifacts are no longer falsely flagged as 'already installed'.",
+          "Updating multiple apps in a row now works reliably — installs serialize so each one shows the correct APK in the system dialog. Apps screen versions also stay in sync after every install.",
+          "Auto-update picks the right APK when a release ships both a regular and an F-Droid variant — no more accidentally installing a sibling app with a different package id.",
+          "Search no longer shows a result count over an empty list — when 'Hide seen' filters out every hit, the screen now explains why and offers a one-tap reset.",
+          "Sibling-app detection — auto-update no longer mistakes a different app shipped from the same repo (e.g. APP A → APP B) for a higher version of the tracked one."
+        ]
+      },
+      {
+        "type": "IMPROVED",
+        "bullets": [
+          "More reliable background updates on Oppo, OnePlus, Realme, Xiaomi, vivo, and Honor — Tweaks now offers a one-tap battery-optimization shortcut and update workers run with expedited priority.",
+          "Dhizuku silent install on Android 14+ — the app now retries automatically without installer attribution when the system would otherwise demand a confirmation tap.",
+          "First-time coachmark on the per-app release-channel chip — explains how to switch between stable and beta builds, surfaces the toggle users were missing."
+        ]
+      }
+    ]
+  },
+  {
+    "versionCode": 16,
+    "versionName": "1.8.1",
+    "releaseDate": "2026-05-03",
+    "showAsSheet": true,
+    "sections": [
+      {
+        "type": "NEW",
+        "bullets": [
+          "APK Inspect — peek inside any release before installing.",
+          "Dhizuku silent install — bypass OEM install prompts on Xiaomi, OPPO, vivo, Huawei devices via Device Owner.",
+          "Obtainium import/export — bring your library over from Obtainium with one tap, or export to Obtainium any time.",
+          "Add from starred — surface APK-shipping repos from your GitHub stars."
+        ]
+      },
+      {
+        "type": "IMPROVED",
+        "bullets": [
+          "Open-issues count and license now shown to everyone, including signed-out users — sourced from the backend, no GitHub quota cost.",
+          "Background update check can be turned off entirely — saves battery if you'd rather check for updates manually."
+        ]
+      },
+      {
+        "type": "FIXED",
+        "bullets": [
+          "Liquid Glass effect removed — icons in dark mode could become invisible against transparent backgrounds. Cleaner, higher-contrast UI everywhere."
+        ]
+      }
+    ]
+  },
+  {
+    "versionCode": 15,
+    "versionName": "1.8.0",
+    "releaseDate": "2026-05-01",
+    "showAsSheet": true,
+    "sections": [
+      {
+        "type": "NEW",
+        "bullets": [
+          "Komi Store backend — auth, search, and discovery work in China.",
+          "Library Imports — auto-detects GitHub apps you already have on device.",
+          "Download Mirror System — multi-source race plus SHA-256 verification.",
+          "Personal Access Token sign-in for networks blocking the OAuth browser flow."
+        ]
+      },
+      {
+        "type": "IMPROVED",
+        "bullets": [
+          "Send feedback in-app — bug reports, feature ideas, change requests.",
+          "Pre-release channel chip plus \"switch to stable\" rollback in Details.",
+          "Arch Linux native pkg.tar.zst packages alongside deb, rpm, and AppImage."
+        ]
+      },
+      {
+        "type": "FIXED",
+        "bullets": [
+          "Linux Desktop no longer silently wipes settings and library on reboot.",
+          "Variant picking now honored — chosen variant installs without override.",
+          "macOS accessibility crash fixed via Compose Multiplatform 1.10.3."
+        ]
+      }
+    ]
+  }
+]

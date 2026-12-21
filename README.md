@@ -1,63 +1,31 @@
-<div align="center">
-  <img src="media-resources/app_icon.png" width="140" alt="SuperHyperStore icon" />
+# SuperHyperStore (Web)
 
-# SuperHyperStore
+Open-source app and AI module store built with **Next.js 15 (App Router)**, **React 19**, and **Tailwind CSS v4** — rewritten from the original Kotlin Multiplatform / Compose Multiplatform `superhypersource/superhyperstore` repository.
 
-**Open-source AI & App Store for Android — fork of [Komi Store](https://github.com/komi-store/komi-store) with a zero-server GitHub CDN Registry, `gitStream` PR auto-merge, ethical self-hosted sponsors, and a pluggable Universal Runtime Bridge.**
+## Ported Features
 
-[![Releases](https://img.shields.io/github/v/release/superhypersource/superhyperstore?label=APK%20Release&color=10B981)](https://github.com/superhypersource/superhyperstore/releases)
-[![Live Demo](https://img.shields.io/badge/Live%20Launch%20Demo-GitHub%20Pages-22D3EE)](https://superhypersource.github.io/superhyperstore-registry/)
-[![License](https://img.shields.io/badge/License-Apache--2.0-8B5CF6)](LICENSE)
+- **Explore & Zero-Server CDN Registry (`/`)** — Live catalog from `https://superhypersource.github.io/superhyperstore-registry/apps.json` with RAM-tier filtering, zero-tracking `sponsors.json` banners, and the Komi Store open-source app feed with platform and category filtering.
+- **Top Charts (`/charts`)** — Ranked open-source releases sorted by stars, downloads, or recent updates across platforms.
+- **Multi-Forge Search & URL Parser (`/search`)** — Search GitHub, Codeberg, and custom Forgejo instances, or paste a direct repository URL to jump straight to its app page.
+- **App Details (`/apps/[owner]/[repo]`)** — README markdown rendering, release notes and assets with automatic platform detection (`assetPlatformOf` / `isAndroidApk`), `VersionMath` scheme/pre-release tags, download mirror rewriting, SHA digests, community reviews, and local update tracking.
+- **Universal Runtime Bridge (`/runtime`)** — Web port of `AppArtifactType`, `RuntimeRouter`, and `RuntimeHostActivity` endpoint URL guarding (`https://` and `localhost` only), with interactive route testing and plugin gating.
+- **Developer Profiles (`/developer/[username]`)** — Public GitHub profile and repository listings.
+- **You & Library (`/you`)** — Local browser-persisted tracked apps, live update checks via `VersionMath`, Obtainium JSON import/export, saved/starred/recent lists, download mirror latency probes, and custom Forgejo hosts.
+- **Appearance & Tweaks (`/tweaks`)** — Live switcher between **Manga** (`Day`/`Night`/`Nord` paper, `Anton` + `Noto Sans` + `JetBrains Mono`) and **Classic** (`Light`/`Dark`/`AMOLED`, `Nunito` + `Geist Mono`) personalities with all five original accent swatches, plus What's New history and open-source licenses.
 
-</div>
-
----
-
-## Why SuperHyperStore?
-
-| Capability | Play Store | Komi Store | SuperHyperStore |
-| --- | --- | --- | --- |
-| **Catalog Backend** | Proprietary servers | Ktor + Postgres + Meilisearch | **Zero-server GitHub Pages CDN** (`apps.json`) |
-| **App Submission Gate** | Manual review | Direct GitHub discovery | **`gitStream` `.cm` + CI Secret & Size Gate** |
-| **AI Studio to APK** | Manual local SDK | N/A | **1-Click Starter Template** (Native Kotlin & Capacitor) |
-| **Non-Android Runtimes** | Native only | Native installers | **Pluggable `RuntimeHostActivity`** (WebView + PRoot/SLM + Wine hooks) |
-| **Ads & Monetization** | 15–30% fee + trackers | Sponsor links | **Zero-tracking `sponsors.json` (`AdProvider`) + 0% UPI tipping** |
-
----
-
-## Ecosystem Repositories (`superhypersource`)
-
-1. **[superhyperstore](https://github.com/superhypersource/superhyperstore)** *(this repo)* — Kotlin Multiplatform / Compose Multiplatform store client (`app.superhyperstore.android`).
-2. **[superhyperstore-registry](https://github.com/superhypersource/superhyperstore-registry)** — Git-backed `superhyper.json` v0.2 app registry, `.cm/gitstream.cm` auto-merge rules, `sponsors.json`, and GitHub Pages CDN (`apps.json` & `sponsors.json`).
-3. **[superhyperstore-starter](https://github.com/superhypersource/superhyperstore-starter)** — Developer GitHub Template for shipping **Google AI Studio (`Android`)** and **Capacitor** apps directly to GitHub Releases.
-
----
-
-## Live Endpoints & Demo
-
-- **Launch Demo & Storefront:** https://superhypersource.github.io/superhyperstore-registry/
-- **Live Apps Catalog JSON:** https://superhypersource.github.io/superhyperstore-registry/apps.json
-- **Live Sponsors JSON Feed:** https://superhypersource.github.io/superhyperstore-registry/sponsors.json
-- **Download Latest APK:** [GitHub Releases](https://github.com/superhypersource/superhyperstore/releases)
-
----
-
-## Architecture Highlights
-
-- **Universal Runtime Bridge:** [`AppArtifactType.kt`](core/domain/src/commonMain/kotlin/zed/rainxch/core/domain/superhyper/AppArtifactType.kt) & [`RuntimeHostActivity.kt`](androidApp/src/main/kotlin/zed/rainxch/githubstore/runtime/RuntimeHostActivity.kt) route `.apk`, `.html/.zip`, `.wasm`, `.py/.gguf/.onnx`, and `.exe` artifacts through pluggable `RuntimeAdapter` modules.
-- **Zero-Server Catalog & Ethical Ads:** [`CdnSuperHyperRegistryRepository.kt`](core/data/src/commonMain/kotlin/zed/rainxch/core/data/superhyper/CdnSuperHyperRegistryRepository.kt) implements both `SuperHyperRegistryRepository` and `AdProvider`, rendering full-width `SponsorBannerCard` slots in [`HomeRoot.kt`](feature/home/presentation/src/commonMain/kotlin/zed/rainxch/home/presentation/HomeRoot.kt).
-- **Automated Quality Gate:** `superhyperstore-registry` validates every PR against [`superhyper.schema.json`](https://github.com/superhypersource/superhyperstore-registry/blob/main/schema/superhyper.schema.json) before `gitStream` auto-merges clean submissions.
-
----
-
-## Build Locally
+## Local Development
 
 ```bash
-./gradlew :androidApp:assembleDebug     # Android APK (JDK 21+ & Android SDK)
-./gradlew :composeApp:run               # Desktop app
-./gradlew :konsist-test:test            # Architecture rules
+npm install
+npm run dev
 ```
 
-## Upstream Attribution & License
+Runs on `http://0.0.0.0:3000`.
 
-Built on [komi-store/komi-store](https://github.com/komi-store/komi-store) under the **Apache License 2.0** ([`LICENSE`](LICENSE)).
+## Environment Variables
+
+See `.env.example` for optional server-side variables (`SUPERHYPER_REGISTRY_URL`, `KOMI_BACKEND_ORIGIN`, `GITHUB_TOKEN`).
+
+## License
+
+Built on [superhypersource/superhyperstore](https://github.com/superhypersource/superhyperstore) and [komi-store/komi-store](https://github.com/komi-store/komi-store) under the **Apache License 2.0** (`LICENSE`).
