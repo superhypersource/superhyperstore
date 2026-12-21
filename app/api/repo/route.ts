@@ -12,6 +12,28 @@ import {
 } from "@/lib/server-api";
 import type { ReleaseInfo, ReviewItem } from "@/lib/types";
 
+const REPO_CACHE_TTL_MS = 2 * 60 * 1000;
+const REPO_CACHE_MAX_ENTRIES = 40;
+const repoCache = new Map<string, { payload: Record<string, unknown>; expiresAt: number }>();
+
+function getCachedRepo(key: string): Record<string, unknown> | null {
+  const entry = repoCache.get(key);
+  if (!entry) return null;
+  if (Date.now() > entry.expiresAt) {
+    repoCache.delete(key);
+    return null;
+  }
+  return entry.payload;
+}
+
+function setCachedRepo(key: string, payload: Record<string, unknown>): void {
+  if (repoCache.size >= REPO_CACHE_MAX_ENTRIES) {
+    const oldestKey = repoCache.keys().next().value;
+    if (oldestKey) repoCache.delete(oldestKey);
+  }
+  repoCache.set(key, { payload, expiresAt: Date.now() + REPO_CACHE_TTL_MS });
+}
+
 export async function GET(req: NextRequest) {
   const sp = req.nextUrl.searchParams;
   const owner = (sp.get("owner") || "").trim();
@@ -23,6 +45,12 @@ export async function GET(req: NextRequest) {
       { error: "Invalid repository reference." },
       { status: 400 },
     );
+  }
+
+  const cacheKey = `${host}:${owner.toLowerCase()}/${repo.toLowerCase()}`;
+  const cached = getCachedRepo(cacheKey);
+  if (cached) {
+    return NextResponse.json(cached);
   }
 
   try {
@@ -37,13 +65,13 @@ export async function GET(req: NextRequest) {
           headers,
           next: { revalidate: 120 },
         }),
-        fetch(`https://${host}/api/v1/repos/${owner}/${repo}/releases?limit=25`, {
+        fetch(`https://${host}/api/v1/repos/${owner}/${repo}/releases?limit=20`, {
           headers,
-          next: { revalidate: 120 },
+          cache: "no-store",
         }),
         fetch(`https://${host}/api/v1/repos/${owner}/${repo}/contents/README.md`, {
           headers,
-          next: { revalidate: 300 },
+          cache: "no-store",
         }),
       ]);
 
@@ -95,25 +123,28 @@ export async function GET(req: NextRequest) {
         }
       }
 
-      return NextResponse.json({ repo: mapped, releases, readme, reviews: [] });
+      const payload = { repo: mapped, releases, readme, reviews: [] };
+      setCachedRepo(cacheKey, payload);
+      return NextResponse.json(payload);
     }
 
-    // GitHub repository: try Komi backend + GitHub API fallback for releases/readme
+    // GitHub repository: primary store backend + GitHub API fallback
+    // Releases and README bypass Next.js's 2MB fetch Data Cache to avoid errors on large release lists (e.g. 2dust/v2rayN).
     const [repoRes, relRes, readmeRes, reviewsRes] = await Promise.allSettled([
       fetch(`${BACKEND_BASE_URL}/repo/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, {
         headers: serverBackendHeaders(),
         next: { revalidate: 120 },
       }),
       fetch(
-        `${BACKEND_BASE_URL}/releases/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}?page=1&per_page=30`,
+        `${BACKEND_BASE_URL}/releases/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}?page=1&per_page=20`,
         {
           headers: serverBackendHeaders(),
-          next: { revalidate: 120 },
+          cache: "no-store",
         },
       ),
       fetch(`${BACKEND_BASE_URL}/readme/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, {
         headers: serverBackendHeaders(),
-        next: { revalidate: 300 },
+        cache: "no-store",
       }),
       fetch(
         `${BACKEND_BASE_URL}/repos/github/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/reviews?limit=20`,
@@ -151,8 +182,8 @@ export async function GET(req: NextRequest) {
     }
     if (releases.length === 0) {
       const ghRel = await fetch(
-        `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/releases?per_page=25`,
-        { headers: serverGithubHeaders(), next: { revalidate: 120 } },
+        `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/releases?per_page=20`,
+        { headers: serverGithubHeaders(), cache: "no-store" },
       );
       if (ghRel.ok) {
         const list = (await ghRel.json()) as RawRelease[];
@@ -176,7 +207,7 @@ export async function GET(req: NextRequest) {
     if (!readme) {
       const ghReadme = await fetch(
         `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/readme`,
-        { headers: serverGithubHeaders(), next: { revalidate: 300 } },
+        { headers: serverGithubHeaders(), cache: "no-store" },
       );
       if (ghReadme.ok) {
         const payload = (await ghReadme.json()) as { content?: string; encoding?: string };
@@ -204,12 +235,14 @@ export async function GET(req: NextRequest) {
       }));
     }
 
-    return NextResponse.json({
+    const payload = {
       repo: mapBackendRepo(repoData),
       releases: releases.map(mapRelease),
       readme,
       reviews,
-    });
+    };
+    setCachedRepo(cacheKey, payload);
+    return NextResponse.json(payload);
   } catch {
     return NextResponse.json(
       { error: "Unable to load repository details." },

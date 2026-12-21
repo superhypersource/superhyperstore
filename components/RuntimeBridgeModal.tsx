@@ -54,7 +54,7 @@ export function RuntimeBridgeModal({
       onClick={onClose}
     >
       <div
-        className="komi-panel w-full max-w-xl max-h-[88vh] overflow-y-auto p-6 space-y-5"
+        className="shs-panel w-full max-w-xl max-h-[88vh] overflow-y-auto p-6 space-y-5"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -108,7 +108,7 @@ export function RuntimeBridgeModal({
                 href={launchState.downloadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="komi-btn-primary h-10 px-4 inline-flex items-center gap-2 text-sm font-semibold"
+                className="shs-btn-primary h-10 px-4 inline-flex items-center gap-2 text-sm font-semibold"
               >
                 <Download className="w-4 h-4" />
                 <span>Download APK Release</span>
@@ -128,7 +128,7 @@ export function RuntimeBridgeModal({
             <button
               type="button"
               onClick={() => toggleRuntimePlugin(launchState.pluginId)}
-              className="komi-btn-secondary h-9 px-3.5 text-xs font-semibold cursor-pointer"
+              className="shs-btn-secondary h-9 px-3.5 text-xs font-semibold cursor-pointer"
             >
               Mark plugin as available locally
             </button>
@@ -178,7 +178,7 @@ export function RuntimeBridgeModal({
         )}
 
         {app.sha256 && (
-          <div className="pt-3 border-t komi-divider text-xs font-mono-code break-all" style={{ color: "var(--fg-muted)" }}>
+          <div className="pt-3 border-t shs-divider text-xs font-mono-code break-all" style={{ color: "var(--fg-muted)" }}>
             SHA-256: {app.sha256}
           </div>
         )}
@@ -187,7 +187,7 @@ export function RuntimeBridgeModal({
           <button
             type="button"
             onClick={onClose}
-            className="komi-btn-secondary h-9 px-4 text-sm font-semibold cursor-pointer"
+            className="shs-btn-secondary h-9 px-4 text-sm font-semibold cursor-pointer"
           >
             Close
           </button>

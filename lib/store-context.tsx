@@ -14,9 +14,8 @@ import type { BundleModule, BundleRuntime } from "./merge-workflow";
 const STORAGE_KEY = "superhyperstore_state_v1";
 
 export const DEFAULT_THEME: ThemePreferences = {
-  personality: "manga",
-  mangaPaper: "day",
-  classicMode: "light",
+  personality: "hyper",
+  mode: "light",
   accent: "cobalt",
   motion: "subtle",
 };
@@ -116,14 +115,44 @@ const StoreContext = createContext<StoreContextValue | null>(null);
 function applyThemeAttributes(theme: ThemePreferences) {
   const root = document.documentElement;
   root.dataset.personality = theme.personality;
-  root.dataset.paper = theme.personality === "manga" ? theme.mangaPaper : theme.classicMode;
+  root.dataset.paper = theme.mode;
   root.dataset.accent = theme.accent;
   root.dataset.motion = theme.motion;
-  const isDark =
-    theme.personality === "manga"
-      ? theme.mangaPaper === "night" || theme.mangaPaper === "nord"
-      : theme.classicMode === "dark" || theme.classicMode === "amoled";
+  const isDark = theme.mode === "dark" || theme.mode === "oled";
   root.classList.toggle("dark", isDark);
+}
+
+function migrateLegacyTheme(raw: unknown): ThemePreferences {
+  if (!raw || typeof raw !== "object") return DEFAULT_THEME;
+  const obj = raw as Record<string, unknown>;
+  const rawPersonality = obj.personality;
+  const personality: ThemePreferences["personality"] =
+    rawPersonality === "blueprint" ? "blueprint" : "hyper";
+  const rawMode = obj.mode;
+  const mode: ThemePreferences["mode"] =
+    rawMode === "dark" || rawMode === "oled" || rawMode === "light"
+      ? rawMode
+      : obj.mangaPaper === "night" || obj.classicMode === "dark"
+        ? "dark"
+        : obj.classicMode === "amoled"
+          ? "oled"
+          : "light";
+  const rawAccent = obj.accent;
+  const accent: ThemePreferences["accent"] =
+    rawAccent === "cobalt" ||
+    rawAccent === "cyan" ||
+    rawAccent === "emerald" ||
+    rawAccent === "indigo" ||
+    rawAccent === "amber" ||
+    rawAccent === "mono"
+      ? rawAccent
+      : "cobalt";
+  const rawMotion = obj.motion;
+  const motion: ThemePreferences["motion"] =
+    rawMotion === "none" || rawMotion === "subtle" || rawMotion === "full"
+      ? rawMotion
+      : "subtle";
+  return { personality, mode, accent, motion };
 }
 
 export type { BundleModule, BundleRuntime };
@@ -140,10 +169,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<PersistedState>;
+        const migratedTheme = migrateLegacyTheme(parsed.theme);
         const merged: PersistedState = {
           ...DEFAULT_PERSISTED,
           ...parsed,
-          theme: { ...DEFAULT_THEME, ...(parsed.theme ?? {}) },
+          theme: migratedTheme,
         };
         setState(merged);
         applyThemeAttributes(merged.theme);

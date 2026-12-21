@@ -266,16 +266,14 @@ export interface ObtainiumExport {
   }>;
 }
 
-export type PersonalityKind = "manga" | "classic";
-export type MangaPaper = "day" | "night" | "nord";
-export type ClassicMode = "light" | "dark" | "amoled";
-export type AccentId = "crimson" | "cobalt" | "sun" | "frost" | "mono";
+export type PersonalityKind = "hyper" | "blueprint";
+export type ThemeMode = "light" | "dark" | "oled";
+export type AccentId = "cobalt" | "cyan" | "emerald" | "indigo" | "amber" | "mono";
 export type MotionLevel = "none" | "subtle" | "full";
 
 export interface ThemePreferences {
   personality: PersonalityKind;
-  mangaPaper: MangaPaper;
-  classicMode: ClassicMode;
+  mode: ThemeMode;
   accent: AccentId;
   motion: MotionLevel;
 }

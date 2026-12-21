@@ -134,8 +134,8 @@ export function RepoDetailsView({
   if (loading) {
     return (
       <div className="space-y-4">
-        <div className="komi-panel-flat h-44 animate-pulse" style={{ opacity: 0.6 }} />
-        <div className="komi-panel-flat h-80 animate-pulse" style={{ opacity: 0.5 }} />
+        <div className="shs-panel-flat h-44 animate-pulse" style={{ opacity: 0.6 }} />
+        <div className="shs-panel-flat h-80 animate-pulse" style={{ opacity: 0.5 }} />
       </div>
     );
   }
@@ -150,7 +150,7 @@ export function RepoDetailsView({
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Explore</span>
         </Link>
-        <div className="komi-panel-flat p-6 text-sm" style={{ color: "var(--error)" }}>
+        <div className="shs-panel-flat p-6 text-sm" style={{ color: "var(--error)" }}>
           {error || "Repository not found."}
         </div>
       </div>
@@ -220,7 +220,7 @@ export function RepoDetailsView({
       </Link>
 
       {/* Hero Header */}
-      <section className="komi-panel p-6 space-y-5">
+      <section className="shs-panel p-6 space-y-5">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-5">
           <div className="flex items-start gap-4 min-w-0">
             <div
@@ -291,7 +291,7 @@ export function RepoDetailsView({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="komi-btn-primary h-10 px-4 inline-flex items-center gap-2 text-sm font-semibold whitespace-nowrap"
+                className="shs-btn-primary h-10 px-4 inline-flex items-center gap-2 text-sm font-semibold whitespace-nowrap"
               >
                 <Download className="w-4 h-4" />
                 <span>Download Latest</span>
@@ -301,7 +301,7 @@ export function RepoDetailsView({
               href={repo.htmlUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="komi-btn-secondary h-10 px-3.5 inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap"
+              className="shs-btn-secondary h-10 px-3.5 inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap"
             >
               <ExternalLink className="w-4 h-4" />
               <span>Source</span>
@@ -310,7 +310,7 @@ export function RepoDetailsView({
         </div>
 
         {/* Stats row */}
-        <div className="pt-4 border-t komi-divider flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-mono-code">
+        <div className="pt-4 border-t shs-divider flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-mono-code">
           <span className="inline-flex items-center gap-1.5">
             <Star className="w-4 h-4" />
             <strong>{formatCompactNumber(repo.stargazersCount)}</strong>
@@ -353,7 +353,7 @@ export function RepoDetailsView({
           <button
             type="button"
             onClick={() => toggleFavourite(savedRef)}
-            className="komi-btn-secondary h-9 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="shs-btn-secondary h-9 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             style={faved ? { borderColor: "var(--primary)", color: "var(--primary)" } : undefined}
           >
             <Bookmark className="w-3.5 h-3.5" fill={faved ? "currentColor" : "none"} />
@@ -363,7 +363,7 @@ export function RepoDetailsView({
           <button
             type="button"
             onClick={() => toggleStarred(savedRef)}
-            className="komi-btn-secondary h-9 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="shs-btn-secondary h-9 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             style={starred ? { borderColor: "var(--primary)", color: "var(--primary)" } : undefined}
           >
             <Star className="w-3.5 h-3.5" fill={starred ? "currentColor" : "none"} />
@@ -373,7 +373,7 @@ export function RepoDetailsView({
           <button
             type="button"
             onClick={handleToggleTrack}
-            className="komi-btn-secondary h-9 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="shs-btn-secondary h-9 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             style={isTracked ? { borderColor: "var(--primary)", color: "var(--primary)" } : undefined}
           >
             <Check className="w-3.5 h-3.5" />
@@ -395,7 +395,7 @@ export function RepoDetailsView({
                 });
               }
             }}
-            className="komi-btn-secondary h-9 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="shs-btn-secondary h-9 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             style={
               isInBundle(repo.fullName)
                 ? { borderColor: "var(--primary)", color: "var(--primary)" }
@@ -411,7 +411,7 @@ export function RepoDetailsView({
           <button
             type="button"
             onClick={() => toggleHidden(repo.owner.login, repo.name, repo.sourceHost)}
-            className="komi-btn-secondary h-9 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="shs-btn-secondary h-9 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <EyeOff className="w-3.5 h-3.5" />
             <span>{hidden ? "Unhide" : "Hide"}</span>
@@ -423,7 +423,7 @@ export function RepoDetailsView({
               <select
                 value={activeMirrorId}
                 onChange={(e) => setActiveMirrorId(e.target.value)}
-                className="komi-input h-8 px-2 text-xs font-semibold cursor-pointer"
+                className="shs-input h-8 px-2 text-xs font-semibold cursor-pointer"
               >
                 {BUNDLED_MIRRORS.filter((m) =>
                   m.trafficKinds.includes("RELEASE_ASSET"),
@@ -475,7 +475,7 @@ export function RepoDetailsView({
 
       {/* Tab Content */}
       {tab === "readme" && (
-        <section className="komi-panel-flat p-6">
+        <section className="shs-panel-flat p-6">
           <MarkdownView content={readme} />
         </section>
       )}
@@ -483,12 +483,12 @@ export function RepoDetailsView({
       {tab === "releases" && (
         <section className="space-y-4">
           {releases.length === 0 ? (
-            <div className="komi-panel-flat p-6 text-sm" style={{ color: "var(--fg-muted)" }}>
+            <div className="shs-panel-flat p-6 text-sm" style={{ color: "var(--fg-muted)" }}>
               No published releases found for this repository.
             </div>
           ) : (
             releases.map((rel) => (
-              <article key={rel.id} className="komi-panel-flat p-5 space-y-4">
+              <article key={rel.id} className="shs-panel-flat p-5 space-y-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
                     <h3 className="font-display text-xl">
@@ -515,17 +515,17 @@ export function RepoDetailsView({
                 </div>
 
                 {rel.body && (
-                  <div className="pt-3 border-t komi-divider">
+                  <div className="pt-3 border-t shs-divider">
                     <MarkdownView content={rel.body} />
                   </div>
                 )}
 
                 {rel.assets.length > 0 && (
-                  <div className="pt-3 border-t komi-divider space-y-2">
+                  <div className="pt-3 border-t shs-divider space-y-2">
                     <div className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--fg-muted)" }}>
                       Assets ({rel.assets.length})
                     </div>
-                    <div className="divide-y komi-divider">
+                    <div className="divide-y shs-divider">
                       {rel.assets.map((asset) => {
                         const plat = assetPlatformOf(asset.name);
                         const artType = artifactTypeFromFileName(asset.name);
@@ -570,7 +570,7 @@ export function RepoDetailsView({
                               href={href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="komi-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap self-start sm:self-auto"
+                              className="shs-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap self-start sm:self-auto"
                             >
                               <Download className="w-3.5 h-3.5" />
                               <span>Download</span>
@@ -590,12 +590,12 @@ export function RepoDetailsView({
       {tab === "reviews" && (
         <section className="space-y-3">
           {reviews.length === 0 ? (
-            <div className="komi-panel-flat p-6 text-sm" style={{ color: "var(--fg-muted)" }}>
+            <div className="shs-panel-flat p-6 text-sm" style={{ color: "var(--fg-muted)" }}>
               No community reviews published for this app yet.
             </div>
           ) : (
             reviews.map((rev) => (
-              <article key={rev.id} className="komi-panel-flat p-4 space-y-2">
+              <article key={rev.id} className="shs-panel-flat p-4 space-y-2">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <div className="font-bold">{rev.authorLogin}</div>
                   <div className="font-mono-code" style={{ color: "var(--fg-muted)" }}>

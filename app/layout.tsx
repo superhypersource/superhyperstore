@@ -6,11 +6,15 @@ import { AppShell } from "@/components/AppShell";
 export const metadata: Metadata = {
   title: "SuperHyperStore",
   description:
-    "Open-source app and AI module store built on Komi Store with a zero-server GitHub CDN registry, ethical sponsors, multi-forge discovery, and the Universal Runtime Bridge.",
+    "Open-source app and AI module store by superhypersource with a Git-backed CDN registry, multi-forge discovery, Merge Studio, and Runtime Bridge.",
+  icons: {
+    icon: "/hyperstore-logo.jpg",
+    apple: "/hyperstore-logo.jpg",
+  },
   openGraph: {
     title: "SuperHyperStore",
     description:
-      "Open-source app and AI module store built on Komi Store with a zero-server GitHub CDN registry, ethical sponsors, multi-forge discovery, and the Universal Runtime Bridge.",
+      "Open-source app and AI module store by superhypersource with a Git-backed CDN registry, multi-forge discovery, Merge Studio, and Runtime Bridge.",
   },
 };
 
@@ -22,8 +26,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-personality="manga"
-      data-paper="day"
+      data-personality="hyper"
+      data-paper="light"
       data-accent="cobalt"
       data-motion="subtle"
       suppressHydrationWarning

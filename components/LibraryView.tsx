@@ -30,7 +30,7 @@ function SavedRepoList({
 }) {
   if (items.length === 0) {
     return (
-      <div className="komi-panel-flat p-8 text-center text-sm" style={{ color: "var(--fg-muted)" }}>
+      <div className="shs-panel-flat p-8 text-center text-sm" style={{ color: "var(--fg-muted)" }}>
         {emptyMessage}
       </div>
     );
@@ -41,7 +41,7 @@ function SavedRepoList({
         <Link
           key={`${item.sourceHost || "github.com"}:${item.fullName}`}
           href={buildRepoDetailHref(item.owner, item.repo, item.sourceHost)}
-          className="komi-card-interactive p-4 flex flex-col gap-2"
+          className="shs-card-interactive p-4 flex flex-col gap-2"
         >
           <div className="flex items-center gap-3 min-w-0">
             <div
@@ -247,7 +247,7 @@ export function LibraryView() {
               type="button"
               disabled={checkingUpdates || trackedApps.length === 0}
               onClick={handleCheckUpdates}
-              className="komi-btn-primary h-9 px-4 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="shs-btn-primary h-9 px-4 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${checkingUpdates ? "animate-spin" : ""}`} />
               <span>{checkingUpdates ? "Checking..." : "Check updates"}</span>
@@ -257,7 +257,7 @@ export function LibraryView() {
               type="button"
               disabled={trackedApps.length === 0}
               onClick={handleExport}
-              className="komi-btn-secondary h-9 px-4 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="shs-btn-secondary h-9 px-4 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export Obtainium JSON</span>
@@ -265,12 +265,12 @@ export function LibraryView() {
           </div>
 
           {trackedApps.length === 0 ? (
-            <div className="komi-panel-flat p-8 text-center text-sm space-y-2" style={{ color: "var(--fg-muted)" }}>
+            <div className="shs-panel-flat p-8 text-center text-sm space-y-2" style={{ color: "var(--fg-muted)" }}>
               <Bookmark className="w-6 h-6 mx-auto opacity-60" />
               <p>No apps tracked yet. Open any repository page and click &ldquo;Track in Library&rdquo;.</p>
             </div>
           ) : (
-            <div className="divide-y komi-divider komi-panel-flat">
+            <div className="divide-y shs-divider shs-panel-flat">
               {trackedApps.map((app) => (
                 <div
                   key={app.id}
@@ -295,7 +295,7 @@ export function LibraryView() {
                   <button
                     type="button"
                     onClick={() => removeTrackedApp(app.id)}
-                    className="komi-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+                    className="shs-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Remove</span>
@@ -306,7 +306,7 @@ export function LibraryView() {
           )}
 
           {/* Obtainium Import */}
-          <div className="komi-panel-flat p-5 space-y-3">
+          <div className="shs-panel-flat p-5 space-y-3">
             <h2 className="font-display text-lg flex items-center gap-2">
               <Upload className="w-4 h-4" />
               <span>Import Obtainium JSON</span>
@@ -316,13 +316,13 @@ export function LibraryView() {
               onChange={(e) => setImportText(e.target.value)}
               rows={4}
               placeholder='Paste Obtainium backup JSON ({ "apps": [...] })'
-              className="komi-input w-full p-3 text-xs font-mono-code"
+              className="shs-input w-full p-3 text-xs font-mono-code"
             />
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={handleImport}
-                className="komi-btn-secondary h-9 px-4 text-xs font-semibold cursor-pointer"
+                className="shs-btn-secondary h-9 px-4 text-xs font-semibold cursor-pointer"
               >
                 Import Apps
               </button>
@@ -362,7 +362,7 @@ export function LibraryView() {
           <p className="text-xs" style={{ color: "var(--fg-muted)" }}>
             Select a preferred download mirror for GitHub release assets, or test reachability from the server.
           </p>
-          <div className="komi-panel-flat divide-y komi-divider">
+          <div className="shs-panel-flat divide-y shs-divider">
             {mirrors.map((m) => {
               const selected = activeMirrorId === m.id;
               return (
@@ -395,7 +395,7 @@ export function LibraryView() {
                       type="button"
                       disabled={probingMirror === m.id}
                       onClick={() => handleProbeMirror(m.id)}
-                      className="komi-btn-secondary h-8 px-3 text-xs font-semibold cursor-pointer disabled:opacity-60"
+                      className="shs-btn-secondary h-8 px-3 text-xs font-semibold cursor-pointer disabled:opacity-60"
                     >
                       {probingMirror === m.id ? "Testing..." : "Test"}
                     </button>
@@ -403,7 +403,7 @@ export function LibraryView() {
                       type="button"
                       onClick={() => setActiveMirrorId(m.id)}
                       className={`${
-                        selected ? "komi-btn-primary" : "komi-btn-secondary"
+                        selected ? "shs-btn-primary" : "shs-btn-secondary"
                       } h-8 px-3 text-xs font-semibold cursor-pointer`}
                     >
                       {selected ? "Selected" : "Use"}
@@ -418,13 +418,13 @@ export function LibraryView() {
 
       {tab === "forges" && (
         <div className="space-y-4">
-          <div className="komi-panel-flat p-4 flex flex-col sm:flex-row gap-2">
+          <div className="shs-panel-flat p-4 flex flex-col sm:flex-row gap-2">
             <input
               type="text"
               value={newHost}
               onChange={(e) => setNewHost(e.target.value)}
               placeholder="e.g. git.disroot.org or codeberg.org"
-              className="komi-input flex-1 h-9 px-3 text-sm font-mono-code"
+              className="shs-input flex-1 h-9 px-3 text-sm font-mono-code"
             />
             <button
               type="button"
@@ -432,14 +432,14 @@ export function LibraryView() {
                 addForgejoHost(newHost);
                 setNewHost("");
               }}
-              className="komi-btn-primary h-9 px-4 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="shs-btn-primary h-9 px-4 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Forgejo Host</span>
             </button>
           </div>
 
-          <div className="komi-panel-flat divide-y komi-divider">
+          <div className="shs-panel-flat divide-y shs-divider">
             {forgejoHosts.map((h) => (
               <div key={h} className="p-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 text-sm font-mono-code font-semibold">
@@ -449,7 +449,7 @@ export function LibraryView() {
                 <button
                   type="button"
                   onClick={() => removeForgejoHost(h)}
-                  className="komi-btn-secondary h-8 px-3 text-xs font-semibold cursor-pointer"
+                  className="shs-btn-secondary h-8 px-3 text-xs font-semibold cursor-pointer"
                 >
                   Remove
                 </button>

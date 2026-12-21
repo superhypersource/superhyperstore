@@ -82,7 +82,7 @@ export function RepoCard({
   };
 
   return (
-    <Link href={href} className="komi-card-interactive p-4 flex flex-col gap-3 h-full group">
+    <Link href={href} className="shs-card-interactive p-4 flex flex-col gap-3 h-full group">
       <div className="flex items-start gap-3.5">
         {/* Square monogram / avatar box matching React_Artifact PDF */}
         <div
@@ -175,50 +175,38 @@ export function RepoCard({
         {repo.description || "Open-source release repository."}
       </p>
 
-      {/* Platform + LITEMODE boxes matching React_Artifact PDF */}
+      {/* Clean unboxed platform & edition metadata */}
       {(repo.availablePlatforms.length > 0 || isLite) && (
-        <div className="flex flex-wrap gap-1.5">
-          {repo.availablePlatforms.slice(0, 4).map((p) => (
-            <span
-              key={p}
-              className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider"
-              style={{
-                border: "var(--border-chip) solid var(--outline)",
-                borderRadius: "var(--radius-control)",
-                backgroundColor: "var(--surface)",
-                color: "var(--fg)",
-              }}
-            >
-              {platformLabel(p)}
-            </span>
+        <div
+          className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium"
+          style={{ color: "var(--fg-muted)" }}
+        >
+          {repo.availablePlatforms.slice(0, 4).map((p, idx) => (
+            <React.Fragment key={p}>
+              {idx > 0 && <span aria-hidden="true">·</span>}
+              <span>{platformLabel(p)}</span>
+            </React.Fragment>
           ))}
           {isLite && (
-            <span
-              className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider"
-              style={{
-                border: "var(--border-chip) solid var(--outline-soft)",
-                borderRadius: "var(--radius-control)",
-                backgroundColor: "var(--surface-well)",
-                color: "var(--fg-muted)",
-              }}
-            >
-              Litemode
-            </span>
+            <>
+              {repo.availablePlatforms.length > 0 && <span aria-hidden="true">·</span>}
+              <span style={{ color: "var(--primary)" }}>Lite</span>
+            </>
           )}
         </div>
       )}
 
-      {/* Dashed divider & Cobalt READ > footer matching React_Artifact PDF */}
+      {/* Hairline divider & Open footer */}
       <div
         className="pt-2.5 flex items-center justify-between gap-2 text-xs font-mono-code"
-        style={{ borderTop: "1.5px dashed var(--divider)" }}
+        style={{ borderTop: "1px solid var(--divider)" }}
       >
         <div
           className="flex items-center gap-2.5 flex-wrap"
           style={{ color: "var(--fg-muted)" }}
         >
           <span
-            className="inline-flex items-center gap-1 font-bold"
+            className="inline-flex items-center gap-1 font-semibold"
             style={{ color: "var(--fg)" }}
           >
             <Star className="w-3.5 h-3.5" style={{ color: "var(--primary)" }} fill="currentColor" />
@@ -239,10 +227,10 @@ export function RepoCard({
         </div>
 
         <span
-          className="inline-flex items-center gap-0.5 font-display text-xs tracking-wider shrink-0 transition-transform group-hover:translate-x-0.5"
+          className="inline-flex items-center gap-0.5 font-sans text-xs font-semibold shrink-0 transition-transform group-hover:translate-x-0.5"
           style={{ color: "var(--primary)" }}
         >
-          <span>READ</span>
+          <span>Open</span>
           <ChevronRight className="w-3.5 h-3.5" />
         </span>
       </div>

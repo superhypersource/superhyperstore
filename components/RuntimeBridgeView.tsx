@@ -53,7 +53,7 @@ export function RuntimeBridgeView() {
       </div>
 
       {/* Interactive Router Tester */}
-      <section className="komi-panel p-6 space-y-5">
+      <section className="shs-panel p-6 space-y-5">
         <h2 className="font-display text-xl">Artifact Route Tester</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5">
@@ -66,7 +66,7 @@ export function RuntimeBridgeView() {
               value={sampleFile}
               onChange={(e) => setSampleFile(e.target.value)}
               placeholder="e.g. app.apk, bundle.zip, model.gguf, tool.exe"
-              className="komi-input w-full h-10 px-3 text-sm font-mono-code"
+              className="shs-input w-full h-10 px-3 text-sm font-mono-code"
             />
           </div>
 
@@ -80,7 +80,7 @@ export function RuntimeBridgeView() {
               value={sampleUrl}
               onChange={(e) => setSampleUrl(e.target.value)}
               placeholder="https://... or http://127.0.0.1:8080"
-              className="komi-input w-full h-10 px-3 text-sm font-mono-code"
+              className="shs-input w-full h-10 px-3 text-sm font-mono-code"
             />
           </div>
         </div>
@@ -108,7 +108,7 @@ export function RuntimeBridgeView() {
 
           <p style={{ color: "var(--fg-muted)" }}>{descriptor.description}</p>
 
-          <div className="pt-2 border-t komi-divider text-xs font-mono-code flex items-center gap-2">
+          <div className="pt-2 border-t shs-divider text-xs font-mono-code flex items-center gap-2">
             {outcome.kind === "missing-plugin" ? (
               <>
                 <AlertTriangle className="w-3.5 h-3.5" style={{ color: "var(--primary)" }} />
@@ -140,7 +140,7 @@ export function RuntimeBridgeView() {
           {pluginIds.map((p) => {
             const installed = installedRuntimePlugins.includes(p.id);
             return (
-              <div key={p.id} className="komi-panel-flat p-4 flex flex-col justify-between gap-3">
+              <div key={p.id} className="shs-panel-flat p-4 flex flex-col justify-between gap-3">
                 <div>
                   <div className="font-bold text-sm">{p.label}</div>
                   <div className="text-xs font-mono-code mt-0.5" style={{ color: "var(--fg-muted)" }}>
@@ -151,7 +151,7 @@ export function RuntimeBridgeView() {
                   type="button"
                   onClick={() => toggleRuntimePlugin(p.id)}
                   className={`${
-                    installed ? "komi-btn-primary" : "komi-btn-secondary"
+                    installed ? "shs-btn-primary" : "shs-btn-secondary"
                   } h-8 px-3 text-xs font-semibold cursor-pointer`}
                 >
                   {installed ? "Marked installed" : "Simulate installed"}
@@ -165,17 +165,17 @@ export function RuntimeBridgeView() {
       {/* Full Artifact Matrix */}
       <section className="space-y-3">
         <h2 className="font-display text-2xl">Supported Artifact Types</h2>
-        <div className="komi-panel-flat overflow-x-auto">
+        <div className="shs-panel-flat overflow-x-auto">
           <table className="w-full text-sm text-left">
             <thead style={{ backgroundColor: "var(--surface-well)" }}>
-              <tr className="border-b komi-divider text-xs uppercase tracking-wider">
+              <tr className="border-b shs-divider text-xs uppercase tracking-wider">
                 <th className="py-3 px-4">Type</th>
                 <th className="py-3 px-4">Extensions</th>
                 <th className="py-3 px-4">Surface Mode</th>
                 <th className="py-3 px-4">Plugin</th>
               </tr>
             </thead>
-            <tbody className="divide-y komi-divider">
+            <tbody className="divide-y shs-divider">
               {ARTIFACT_DESCRIPTORS.map((d) => (
                 <tr key={d.type}>
                   <td className="py-3 px-4 font-semibold whitespace-nowrap">{d.label}</td>

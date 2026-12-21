@@ -1,4 +1,5 @@
 {
   "name": "SuperHyperStore",
-  "description": "Open-source app and AI module store built on Komi Store with a zero-server GitHub CDN registry, ethical sponsors, multi-forge discovery, and the Universal Runtime Bridge."
+  "description": "Open-source app and AI module store by superhypersource with a Git-backed CDN registry, multi-forge discovery, Merge Studio, and Runtime Bridge.",
+  "requestFramePermissions": []
 }

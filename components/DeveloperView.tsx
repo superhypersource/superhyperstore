@@ -44,7 +44,7 @@ export function DeveloperView({ username }: { username: string }) {
   }, [username]);
 
   if (loading) {
-    return <div className="komi-panel-flat h-56 animate-pulse" style={{ opacity: 0.6 }} />;
+    return <div className="shs-panel-flat h-56 animate-pulse" style={{ opacity: 0.6 }} />;
   }
 
   if (error || !profile) {
@@ -54,7 +54,7 @@ export function DeveloperView({ username }: { username: string }) {
           <ArrowLeft className="w-4 h-4" />
           <span>Back</span>
         </Link>
-        <div className="komi-panel-flat p-6 text-sm" style={{ color: "var(--error)" }}>
+        <div className="shs-panel-flat p-6 text-sm" style={{ color: "var(--error)" }}>
           {error || "Developer not found."}
         </div>
       </div>
@@ -68,7 +68,7 @@ export function DeveloperView({ username }: { username: string }) {
         <span>Back to catalog</span>
       </Link>
 
-      <section className="komi-panel p-6 flex flex-col sm:flex-row items-start gap-5">
+      <section className="shs-panel p-6 flex flex-col sm:flex-row items-start gap-5">
         <div
           className="w-20 h-20 shrink-0 overflow-hidden flex items-center justify-center font-display text-3xl"
           style={{
@@ -103,7 +103,7 @@ export function DeveloperView({ username }: { username: string }) {
               href={profile.htmlUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="komi-btn-secondary h-9 px-3.5 text-xs font-semibold inline-flex items-center gap-1.5"
+              className="shs-btn-secondary h-9 px-3.5 text-xs font-semibold inline-flex items-center gap-1.5"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>GitHub</span>
@@ -135,7 +135,7 @@ export function DeveloperView({ username }: { username: string }) {
       <section className="space-y-4">
         <h2 className="font-display text-2xl">Repositories ({repos.length})</h2>
         {repos.length === 0 ? (
-          <div className="komi-panel-flat p-6 text-sm" style={{ color: "var(--fg-muted)" }}>
+          <div className="shs-panel-flat p-6 text-sm" style={{ color: "var(--fg-muted)" }}>
             No public repositories available.
           </div>
         ) : (

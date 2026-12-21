@@ -95,7 +95,7 @@ export function ChartsView() {
           <button
             type="button"
             onClick={fetchCharts}
-            className="komi-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="shs-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Refresh</span>
@@ -106,16 +106,16 @@ export function ChartsView() {
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {[0, 1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="komi-panel-flat h-40 animate-pulse" style={{ opacity: 0.6 }} />
+            <div key={i} className="shs-panel-flat h-40 animate-pulse" style={{ opacity: 0.6 }} />
           ))}
         </div>
       ) : error ? (
-        <div className="komi-panel-flat p-6 flex items-center justify-between gap-4">
+        <div className="shs-panel-flat p-6 flex items-center justify-between gap-4">
           <span className="text-sm" style={{ color: "var(--error)" }}>{error}</span>
           <button
             type="button"
             onClick={fetchCharts}
-            className="komi-btn-primary h-9 px-4 text-xs font-semibold cursor-pointer"
+            className="shs-btn-primary h-9 px-4 text-xs font-semibold cursor-pointer"
           >
             Retry
           </button>

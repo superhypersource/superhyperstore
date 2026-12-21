@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { RefreshCw, Search, TrendingUp } from "lucide-react";
+import { ArrowRight, Network, RefreshCw, Search, TrendingUp } from "lucide-react";
 import type {
   DiscoveryPlatform,
   FeedCategory,
@@ -172,7 +172,7 @@ export function ExploreView() {
     return true;
   });
 
-  const isManga = theme.personality === "manga";
+  const isBlueprint = theme.personality === "blueprint";
   const animateProps =
     theme.motion === "none"
       ? {}
@@ -180,18 +180,34 @@ export function ExploreView() {
 
   return (
     <motion.div {...animateProps} className="space-y-6">
-      {/* Stacked SUPER HYPER STORE Masthead matching React_Artifact PDF */}
-      <section className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-        <div className="space-y-1">
-          <h1 className="font-display text-4xl sm:text-5xl leading-[0.95] tracking-tight">
-            <span>SUPER HYPER </span>
-            <span style={{ color: "var(--primary)" }}>STORE</span>
-          </h1>
-          <div
-            className="text-xs font-bold tracking-[0.2em] uppercase"
-            style={{ color: "var(--fg-muted)" }}
-          >
-            Discover Apps
+      {/* Original SuperHyperStore Brand Masthead */}
+      <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <img
+            src={
+              theme.mode === "dark" || theme.mode === "oled"
+                ? "/hyperstore-logo-dark.jpg"
+                : "/hyperstore-logo.jpg"
+            }
+            alt="SuperHyperStore logo"
+            className="w-12 h-12 sm:w-14 sm:h-14 object-cover shrink-0"
+            style={{
+              borderRadius: isBlueprint ? "6px" : "14px",
+              border: "1px solid var(--outline)",
+            }}
+          />
+          <div className="min-w-0">
+            <h1 className="font-display text-3xl sm:text-4xl leading-none tracking-tight">
+              <span>Super</span>
+              <span style={{ color: "var(--primary)" }}>Hyper</span>
+              <span>Store</span>
+            </h1>
+            <p
+              className="text-xs sm:text-sm mt-1"
+              style={{ color: "var(--fg-muted)" }}
+            >
+              Open-source apps, live releases &amp; multi-forge discovery
+            </p>
           </div>
         </div>
 
@@ -199,7 +215,7 @@ export function ExploreView() {
           <Link
             href="/search"
             aria-label="Search apps"
-            className="komi-btn-secondary w-10 h-10 inline-flex items-center justify-center shrink-0"
+            className="shs-btn-secondary w-10 h-10 inline-flex items-center justify-center shrink-0"
           >
             <Search className="w-4 h-4" />
           </Link>
@@ -208,7 +224,7 @@ export function ExploreView() {
             aria-label="Filter by platform"
             value={platform}
             onChange={(e) => setPlatform(e.target.value as DiscoveryPlatform)}
-            className="komi-input h-10 px-3 text-sm font-semibold cursor-pointer min-w-[120px]"
+            className="shs-input h-10 px-3 text-sm font-semibold cursor-pointer min-w-[120px]"
             style={{ boxShadow: "var(--shadow-control)" }}
           >
             {PLATFORM_OPTIONS.map((p) => (
@@ -221,7 +237,7 @@ export function ExploreView() {
       </section>
 
       {/* LIVE GITHUB TRENDING toggle bar matching React_Artifact PDF */}
-      <section className="komi-panel px-4 py-3 flex items-center justify-between gap-4">
+      <section className="shs-panel px-4 py-3 flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5 min-w-0">
           <TrendingUp className="w-4 h-4 shrink-0" style={{ color: "var(--fg)" }} />
           <span className="font-display text-base sm:text-lg tracking-wide truncate">
@@ -253,8 +269,8 @@ export function ExploreView() {
         </button>
       </section>
 
-      {/* Skewed Category Filter Strip matching React_Artifact PDF */}
-      <section className="flex items-center gap-2.5 overflow-x-auto pb-1">
+      {/* Category Filter Strip */}
+      <section className="flex items-center gap-2 overflow-x-auto pb-1">
         {EXPLORE_CHIPS.map((c) => {
           const active = chip === c.id;
           return (
@@ -262,22 +278,15 @@ export function ExploreView() {
               key={c.id}
               type="button"
               onClick={() => handleChipClick(c.id)}
-              className="px-3.5 py-1.5 font-display text-xs tracking-wider cursor-pointer whitespace-nowrap shrink-0 transition-all"
+              className="px-3.5 py-1.5 text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors"
               style={{
                 backgroundColor: active ? "var(--primary)" : "var(--surface)",
-                color: active ? "var(--on-primary)" : "var(--fg)",
-                border: "var(--border-control) solid var(--outline)",
+                color: active ? "var(--on-primary)" : "var(--fg-muted)",
+                border: `1px solid ${active ? "var(--primary)" : "var(--outline)"}`,
                 borderRadius: "var(--radius-control)",
-                boxShadow: active ? "var(--shadow-control)" : "none",
-                transform: isManga ? "skewX(-6deg)" : "none",
               }}
             >
-              <span
-                className="inline-block"
-                style={{ transform: isManga ? "skewX(6deg)" : "none" }}
-              >
-                {c.label}
-              </span>
+              {c.label}
             </button>
           );
         })}
@@ -302,7 +311,7 @@ export function ExploreView() {
           <button
             type="button"
             onClick={() => loadFeed(1, false)}
-            className="komi-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="shs-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Refresh</span>
@@ -314,26 +323,26 @@ export function ExploreView() {
             {[0, 1, 2, 3, 4, 5].map((i) => (
               <div
                 key={i}
-                className="komi-panel-flat h-48 animate-pulse"
+                className="shs-panel-flat h-48 animate-pulse"
                 style={{ opacity: 0.6 }}
               />
             ))}
           </div>
         ) : feedError ? (
-          <div className="komi-panel-flat p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="shs-panel-flat p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-sm" style={{ color: "var(--error)" }}>
               {feedError}
             </p>
             <button
               type="button"
               onClick={() => loadFeed(1, false)}
-              className="komi-btn-primary h-9 px-4 text-xs font-semibold cursor-pointer whitespace-nowrap"
+              className="shs-btn-primary h-9 px-4 text-xs font-semibold cursor-pointer whitespace-nowrap"
             >
               Try again
             </button>
           </div>
         ) : visibleFeed.length === 0 ? (
-          <div className="komi-panel-flat p-8 text-center text-sm" style={{ color: "var(--fg-muted)" }}>
+          <div className="shs-panel-flat p-8 text-center text-sm" style={{ color: "var(--fg-muted)" }}>
             No repositories found for this filter combination.
           </div>
         ) : (
@@ -350,7 +359,7 @@ export function ExploreView() {
                   type="button"
                   disabled={feedLoadingMore}
                   onClick={() => loadFeed(feedPage + 1, true)}
-                  className="komi-btn-secondary h-10 px-6 text-sm font-semibold cursor-pointer disabled:opacity-60"
+                  className="shs-btn-secondary h-10 px-6 text-sm font-semibold cursor-pointer disabled:opacity-60"
                 >
                   {feedLoadingMore ? "Loading..." : "Load more apps"}
                 </button>
@@ -360,8 +369,40 @@ export function ExploreView() {
         )}
       </section>
 
+      {/* Connected superhypersource Organization Landing Banner */}
+      <section className="shs-panel p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-3 min-w-0">
+          <div
+            className="w-10 h-10 flex items-center justify-center shrink-0"
+            style={{
+              backgroundColor: "var(--primary)",
+              color: "var(--on-primary)",
+              border: "var(--border-chip) solid var(--outline)",
+              borderRadius: "var(--radius-control)",
+            }}
+          >
+            <Network className="w-5 h-5" />
+          </div>
+          <div className="min-w-0">
+            <h2 className="font-display text-lg sm:text-xl leading-tight">
+              superhypersource Ecosystem Hub
+            </h2>
+            <p className="text-xs mt-0.5" style={{ color: "var(--fg-muted)" }}>
+              All 9 connected repos, live release files, versions, dependency map, and copy-ready setup.
+            </p>
+          </div>
+        </div>
+        <Link
+          href="/org"
+          className="shs-btn-primary h-9 px-4 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 self-start sm:self-center"
+        >
+          <span>Open Org Hub</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
+      </section>
+
       {/* SuperHyperStore CDN Registry Section */}
-      <section className="space-y-4 pt-4 border-t komi-divider">
+      <section className="space-y-4 pt-4 border-t shs-divider">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <h2 className="font-display text-2xl leading-tight">
@@ -406,25 +447,25 @@ export function ExploreView() {
             {[0, 1].map((i) => (
               <div
                 key={i}
-                className="komi-panel-flat h-48 p-5 animate-pulse"
+                className="shs-panel-flat h-48 p-5 animate-pulse"
                 style={{ opacity: 0.6 }}
               />
             ))}
           </div>
         ) : registryError ? (
-          <div className="komi-panel-flat p-5 flex items-center justify-between gap-4 text-sm">
+          <div className="shs-panel-flat p-5 flex items-center justify-between gap-4 text-sm">
             <span style={{ color: "var(--error)" }}>{registryError}</span>
             <button
               type="button"
               onClick={() => loadRegistry(maxRamMb)}
-              className="komi-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="shs-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               Retry
             </button>
           </div>
         ) : registryApps.length === 0 ? (
-          <div className="komi-panel-flat p-6 text-sm" style={{ color: "var(--fg-muted)" }}>
+          <div className="shs-panel-flat p-6 text-sm" style={{ color: "var(--fg-muted)" }}>
             No CDN registry apps match the selected RAM tier.
           </div>
         ) : (

@@ -1,35 +1,29 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { Download, RotateCcw } from "lucide-react";
 import { useStore } from "@/lib/store-context";
 import type {
   AccentId,
-  ClassicMode,
   LicenseEntry,
-  MangaPaper,
   MotionLevel,
+  ThemeMode,
   WhatsNewEntry,
 } from "@/lib/types";
 
 const ACCENTS: Array<{ id: AccentId; label: string; swatch: string }> = [
-  { id: "crimson", label: "Crimson", swatch: "#D8202A" },
-  { id: "cobalt", label: "Cobalt", swatch: "#1F4ED8" },
-  { id: "sun", label: "Sun", swatch: "#F5A300" },
-  { id: "frost", label: "Frost", swatch: "#88C0D0" },
-  { id: "mono", label: "Mono", swatch: "#5E5E5E" },
+  { id: "cobalt", label: "Cobalt", swatch: "#1D4ED8" },
+  { id: "cyan", label: "Cyan", swatch: "#0284C7" },
+  { id: "indigo", label: "Indigo", swatch: "#4F46E5" },
+  { id: "emerald", label: "Emerald", swatch: "#059669" },
+  { id: "amber", label: "Amber", swatch: "#D97706" },
+  { id: "mono", label: "Mono", swatch: "#475569" },
 ];
 
-const MANGA_PAPERS: Array<{ id: MangaPaper; label: string }> = [
-  { id: "day", label: "Day Paper" },
-  { id: "night", label: "Night Ink" },
-  { id: "nord", label: "Nord Slate" },
-];
-
-const CLASSIC_MODES: Array<{ id: ClassicMode; label: string }> = [
+const MODES: Array<{ id: ThemeMode; label: string }> = [
   { id: "light", label: "Light" },
   { id: "dark", label: "Dark" },
-  { id: "amoled", label: "AMOLED" },
+  { id: "oled", label: "OLED Black" },
 ];
 
 const MOTIONS: Array<{ id: MotionLevel; label: string }> = [
@@ -59,85 +53,134 @@ export function TweaksView() {
     <div className="space-y-8">
       <div className="space-y-1">
         <h1 className="font-display text-3xl sm:text-4xl leading-tight">
-          Tweaks &amp; Personality
+          Brand &amp; Appearance
         </h1>
         <p className="text-sm" style={{ color: "var(--fg-muted)" }}>
-          Switch between the Manga ink zine design system and Classic tonal rounded UI, using the original repository fonts and color tokens.
+          Original SuperHyperStore identity, Hypercube brand marks, and surface preferences.
         </p>
       </div>
 
-      <section className="komi-panel p-6 space-y-6">
-        {/* Personality */}
+      {/* SuperHyperStore Original Logo Kit */}
+      <section className="shs-panel p-6 space-y-4">
+        <div className="space-y-1">
+          <h2 className="font-display text-xl">SuperHyperStore Logo Assets</h2>
+          <p className="text-xs" style={{ color: "var(--fg-muted)" }}>
+            Isometric folded hypercube forming the H monogram in electric cobalt, cyan, and obsidian navy.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="shs-panel-flat p-4 flex items-center gap-4">
+            <img
+              src="/hyperstore-logo.jpg"
+              alt="SuperHyperStore light logo"
+              className="w-20 h-20 object-cover rounded-xl shrink-0"
+              style={{ border: "1px solid var(--outline)", backgroundColor: "#ffffff" }}
+            />
+            <div className="min-w-0 flex-1 space-y-2">
+              <div>
+                <div className="font-semibold text-sm">Light Mark</div>
+                <div className="text-xs font-mono-code" style={{ color: "var(--fg-muted)" }}>
+                  hyperstore-logo.jpg
+                </div>
+              </div>
+              <a
+                href="/hyperstore-logo.jpg"
+                download="superhyperstore-logo-light.jpg"
+                className="shs-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="shs-panel-flat p-4 flex items-center gap-4">
+            <img
+              src="/hyperstore-logo-dark.jpg"
+              alt="SuperHyperStore dark logo"
+              className="w-20 h-20 object-cover rounded-xl shrink-0"
+              style={{ border: "1px solid var(--outline)", backgroundColor: "#0a0e17" }}
+            />
+            <div className="min-w-0 flex-1 space-y-2">
+              <div>
+                <div className="font-semibold text-sm">Dark Mark</div>
+                <div className="text-xs font-mono-code" style={{ color: "var(--fg-muted)" }}>
+                  hyperstore-logo-dark.jpg
+                </div>
+              </div>
+              <a
+                href="/hyperstore-logo-dark.jpg"
+                download="superhyperstore-logo-dark.jpg"
+                className="shs-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Theme System */}
+      <section className="shs-panel p-6 space-y-6">
         <div className="space-y-2.5">
-          <div className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--fg-muted)" }}>
-            Design Personality
+          <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--fg-muted)" }}>
+            Design System
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button
               type="button"
-              onClick={() => updateTheme({ personality: "manga" })}
+              onClick={() => updateTheme({ personality: "hyper" })}
               className={`${
-                theme.personality === "manga" ? "komi-btn-primary" : "komi-btn-secondary"
+                theme.personality === "hyper" ? "shs-btn-primary" : "shs-btn-secondary"
               } p-4 text-left cursor-pointer`}
             >
-              <div className="font-display text-lg">Manga</div>
+              <div className="font-display text-lg">Hyper Studio</div>
               <div className="text-xs opacity-85 mt-0.5">
-                Anton + Noto Sans, hard ink borders, offset shadows, Japanese kickers.
+                Cool architectural slate, crisp hairline surfaces, soft cobalt elevation, Nunito + Noto Sans.
               </div>
             </button>
             <button
               type="button"
-              onClick={() => updateTheme({ personality: "classic" })}
+              onClick={() => updateTheme({ personality: "blueprint" })}
               className={`${
-                theme.personality === "classic" ? "komi-btn-primary" : "komi-btn-secondary"
+                theme.personality === "blueprint" ? "shs-btn-primary" : "shs-btn-secondary"
               } p-4 text-left cursor-pointer`}
             >
-              <div className="font-bold text-lg">Classic</div>
+              <div className="font-display text-lg">Blueprint Sharp</div>
               <div className="text-xs opacity-85 mt-0.5">
-                Nunito + Geist Mono, soft rounded corners, calm tonal surfaces.
+                Precision 4px drafting geometry, cobalt blueprint grid, JetBrains Mono headings.
               </div>
             </button>
           </div>
         </div>
 
-        {/* Paper / Mode */}
-        <div className="space-y-2.5 pt-4 border-t komi-divider">
-          <div className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--fg-muted)" }}>
-            {theme.personality === "manga" ? "Paper Tone" : "Color Mode"}
+        {/* Surface Mode */}
+        <div className="space-y-2.5 pt-4 border-t shs-divider">
+          <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--fg-muted)" }}>
+            Surface Mode
           </div>
           <div className="flex flex-wrap gap-2">
-            {theme.personality === "manga"
-              ? MANGA_PAPERS.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => updateTheme({ mangaPaper: p.id })}
-                    className={`${
-                      theme.mangaPaper === p.id ? "komi-btn-primary" : "komi-btn-secondary"
-                    } h-9 px-4 text-xs font-semibold cursor-pointer`}
-                  >
-                    {p.label}
-                  </button>
-                ))
-              : CLASSIC_MODES.map((m) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => updateTheme({ classicMode: m.id })}
-                    className={`${
-                      theme.classicMode === m.id ? "komi-btn-primary" : "komi-btn-secondary"
-                    } h-9 px-4 text-xs font-semibold cursor-pointer`}
-                  >
-                    {m.label}
-                  </button>
-                ))}
+            {MODES.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => updateTheme({ mode: m.id })}
+                className={`${
+                  theme.mode === m.id ? "shs-btn-primary" : "shs-btn-secondary"
+                } h-9 px-4 text-xs font-semibold cursor-pointer`}
+              >
+                {m.label}
+              </button>
+            ))}
           </div>
         </div>
 
         {/* Accent */}
-        <div className="space-y-2.5 pt-4 border-t komi-divider">
-          <div className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--fg-muted)" }}>
-            Accent Swatch
+        <div className="space-y-2.5 pt-4 border-t shs-divider">
+          <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--fg-muted)" }}>
+            Accent Color
           </div>
           <div className="flex flex-wrap gap-2">
             {ACCENTS.map((a) => {
@@ -147,7 +190,7 @@ export function TweaksView() {
                   key={a.id}
                   type="button"
                   onClick={() => updateTheme({ accent: a.id })}
-                  className="komi-btn-secondary h-9 px-3.5 text-xs font-semibold inline-flex items-center gap-2 cursor-pointer"
+                  className="shs-btn-secondary h-9 px-3.5 text-xs font-semibold inline-flex items-center gap-2 cursor-pointer"
                   style={
                     active
                       ? { borderColor: "var(--primary)", color: "var(--primary)" }
@@ -155,11 +198,10 @@ export function TweaksView() {
                   }
                 >
                   <span
-                    className="w-3.5 h-3.5 shrink-0"
+                    className="w-3.5 h-3.5 shrink-0 rounded-full"
                     style={{
                       backgroundColor: a.swatch,
-                      borderRadius: theme.personality === "manga" ? "0px" : "9999px",
-                      border: "1px solid rgba(0,0,0,0.25)",
+                      border: "1px solid rgba(0,0,0,0.2)",
                     }}
                   />
                   <span>{a.label}</span>
@@ -170,8 +212,8 @@ export function TweaksView() {
         </div>
 
         {/* Motion */}
-        <div className="space-y-2.5 pt-4 border-t komi-divider">
-          <div className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--fg-muted)" }}>
+        <div className="space-y-2.5 pt-4 border-t shs-divider">
+          <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--fg-muted)" }}>
             Motion Level
           </div>
           <div className="flex flex-wrap gap-2">
@@ -181,7 +223,7 @@ export function TweaksView() {
                 type="button"
                 onClick={() => updateTheme({ motion: m.id })}
                 className={`${
-                  theme.motion === m.id ? "komi-btn-primary" : "komi-btn-secondary"
+                  theme.motion === m.id ? "shs-btn-primary" : "shs-btn-secondary"
                 } h-9 px-4 text-xs font-semibold cursor-pointer`}
               >
                 {m.label}
@@ -191,7 +233,7 @@ export function TweaksView() {
         </div>
 
         {/* Reset */}
-        <div className="pt-4 border-t komi-divider flex flex-wrap items-center justify-between gap-3">
+        <div className="pt-4 border-t shs-divider flex flex-wrap items-center justify-between gap-3">
           <div className="text-xs" style={{ color: "var(--fg-muted)" }}>
             Reset saved apps, history, custom Forgejo hosts, and appearance preferences.
           </div>
@@ -203,14 +245,14 @@ export function TweaksView() {
                   resetAllData();
                   setConfirmReset(false);
                 }}
-                className="komi-btn-primary h-9 px-3.5 text-xs font-semibold cursor-pointer"
+                className="shs-btn-primary h-9 px-3.5 text-xs font-semibold cursor-pointer"
               >
                 Confirm Reset
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmReset(false)}
-                className="komi-btn-secondary h-9 px-3.5 text-xs font-semibold cursor-pointer"
+                className="shs-btn-secondary h-9 px-3.5 text-xs font-semibold cursor-pointer"
               >
                 Cancel
               </button>
@@ -219,7 +261,7 @@ export function TweaksView() {
             <button
               type="button"
               onClick={() => setConfirmReset(true)}
-              className="komi-btn-secondary h-9 px-3.5 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="shs-btn-secondary h-9 px-3.5 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Local Data</span>
@@ -231,10 +273,10 @@ export function TweaksView() {
       {/* What's New Changelog */}
       {whatsNew.length > 0 && (
         <section className="space-y-3">
-          <h2 className="font-display text-2xl">What&apos;s New History</h2>
+          <h2 className="font-display text-2xl">Release Changelog</h2>
           <div className="space-y-3">
             {whatsNew.slice(0, 4).map((entry) => (
-              <div key={entry.versionCode} className="komi-panel-flat p-5 space-y-3">
+              <div key={entry.versionCode} className="shs-panel-flat p-5 space-y-3">
                 <div className="flex items-baseline justify-between gap-2">
                   <div className="font-display text-lg">v{entry.versionName}</div>
                   <div className="text-xs font-mono-code" style={{ color: "var(--fg-muted)" }}>
@@ -243,7 +285,7 @@ export function TweaksView() {
                 </div>
                 {entry.sections.map((sec, idx) => (
                   <div key={idx} className="space-y-1">
-                    <div className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--primary)" }}>
+                    <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--primary)" }}>
                       {sec.type}
                     </div>
                     <ul className="list-disc pl-5 text-sm space-y-1" style={{ color: "var(--fg-muted)" }}>
@@ -262,8 +304,8 @@ export function TweaksView() {
       {/* Open-Source Licenses */}
       {licenses.length > 0 && (
         <section className="space-y-3">
-          <h2 className="font-display text-2xl">Upstream Open-Source Credits</h2>
-          <div className="komi-panel-flat divide-y komi-divider">
+          <h2 className="font-display text-2xl">Open-Source Credits</h2>
+          <div className="shs-panel-flat divide-y shs-divider">
             {licenses.slice(0, 18).map((lib) => (
               <div
                 key={lib.name}

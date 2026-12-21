@@ -89,7 +89,7 @@ export function SearchView() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="komi-panel p-4 sm:p-5 space-y-4">
+      <form onSubmit={handleSubmit} className="shs-panel p-4 sm:p-5 space-y-4">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search
@@ -101,12 +101,12 @@ export function SearchView() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search e.g. local-ai, Obtainium, or https://codeberg.org/owner/repo"
-              className="komi-input w-full h-11 pl-10 pr-4 text-sm"
+              className="shs-input w-full h-11 pl-10 pr-4 text-sm"
             />
           </div>
           <button
             type="submit"
-            className="komi-btn-primary h-11 px-6 text-sm font-semibold cursor-pointer whitespace-nowrap"
+            className="shs-btn-primary h-11 px-6 text-sm font-semibold cursor-pointer whitespace-nowrap"
           >
             Search
           </button>
@@ -125,7 +125,7 @@ export function SearchView() {
                 setHost(e.target.value);
                 if (query.trim()) runSearch(query, e.target.value, sort);
               }}
-              className="komi-input h-8 px-2.5 text-xs font-semibold cursor-pointer"
+              className="shs-input h-8 px-2.5 text-xs font-semibold cursor-pointer"
             >
               {availableHosts.map((h) => (
                 <option key={h} value={h}>
@@ -147,7 +147,7 @@ export function SearchView() {
                   setSort(e.target.value);
                   if (query.trim()) runSearch(query, host, e.target.value);
                 }}
-                className="komi-input h-8 px-2.5 text-xs font-semibold cursor-pointer"
+                className="shs-input h-8 px-2.5 text-xs font-semibold cursor-pointer"
               >
                 <option value="best">Best match</option>
                 <option value="stars">Most stars</option>
@@ -162,7 +162,7 @@ export function SearchView() {
       {parsedUrl && (
         <Link
           href={buildRepoDetailHref(parsedUrl.owner, parsedUrl.repo, parsedUrl.host)}
-          className="komi-card-interactive p-4 flex items-center justify-between gap-4"
+          className="shs-card-interactive p-4 flex items-center justify-between gap-4"
         >
           <div>
             <div className="text-xs font-mono-code" style={{ color: "var(--fg-muted)" }}>
@@ -172,7 +172,7 @@ export function SearchView() {
               {parsedUrl.owner}/{parsedUrl.repo} ({parsedUrl.host})
             </div>
           </div>
-          <span className="komi-btn-primary h-9 px-3.5 inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap">
+          <span className="shs-btn-primary h-9 px-3.5 inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap">
             <span>Open App Page</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </span>
@@ -182,15 +182,15 @@ export function SearchView() {
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {[0, 1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="komi-panel-flat h-40 animate-pulse" style={{ opacity: 0.6 }} />
+            <div key={i} className="shs-panel-flat h-40 animate-pulse" style={{ opacity: 0.6 }} />
           ))}
         </div>
       ) : error ? (
-        <div className="komi-panel-flat p-5 text-sm" style={{ color: "var(--error)" }}>
+        <div className="shs-panel-flat p-5 text-sm" style={{ color: "var(--error)" }}>
           {error}
         </div>
       ) : searched && visible.length === 0 ? (
-        <div className="komi-panel-flat p-8 text-center text-sm" style={{ color: "var(--fg-muted)" }}>
+        <div className="shs-panel-flat p-8 text-center text-sm" style={{ color: "var(--fg-muted)" }}>
           No repositories matched &ldquo;{query}&rdquo; on {host}.
         </div>
       ) : visible.length > 0 ? (
@@ -219,7 +219,7 @@ export function SearchView() {
                   setQuery(term);
                   runSearch(term, host, sort);
                 }}
-                className="komi-btn-secondary h-8 px-3 text-xs font-semibold cursor-pointer"
+                className="shs-btn-secondary h-8 px-3 text-xs font-semibold cursor-pointer"
               >
                 {term}
               </button>

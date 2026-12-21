@@ -8,7 +8,7 @@ export default async function RepoDetailPage({
 }) {
   const { owner, repo } = await params;
   return (
-    <Suspense fallback={<div className="komi-panel-flat h-64 animate-pulse" />}>
+    <Suspense fallback={<div className="shs-panel-flat h-64 animate-pulse" />}>
       <RepoDetailsView
         owner={decodeURIComponent(owner)}
         repoName={decodeURIComponent(repo)}

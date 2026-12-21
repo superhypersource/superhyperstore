@@ -151,7 +151,7 @@ export function MergeView() {
       {/* Header */}
       <section className="space-y-1.5">
         <div className="flex items-center gap-2 text-xs font-mono-code" style={{ color: "var(--fg-muted)" }}>
-          <span className="komi-stamp px-2 py-0.5 text-[11px]">
+          <span className="shs-badge px-2 py-0.5 text-[11px]">
             <span>superhyper.bundle/v1</span>
           </span>
           <span aria-hidden="true">·</span>
@@ -167,7 +167,7 @@ export function MergeView() {
 
       {/* Honest Scope Callout */}
       <section
-        className="komi-panel-flat p-4 text-xs sm:text-sm leading-relaxed"
+        className="shs-panel-flat p-4 text-xs sm:text-sm leading-relaxed"
         style={{ backgroundColor: "var(--surface-well)" }}
       >
         <strong className="uppercase tracking-wide font-display text-sm mr-2" style={{ color: "var(--primary)" }}>
@@ -179,7 +179,7 @@ export function MergeView() {
       </section>
 
       {/* Bundle Metadata + Export */}
-      <section className="komi-panel p-5 sm:p-6 space-y-5">
+      <section className="shs-panel p-5 sm:p-6 space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <label htmlFor="bundle-name" className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--fg-muted)" }}>
@@ -191,7 +191,7 @@ export function MergeView() {
               value={bundleAppName}
               onChange={(e) => setBundleAppName(e.target.value)}
               placeholder="MySuperApp"
-              className="komi-input w-full h-10 px-3 text-sm font-semibold"
+              className="shs-input w-full h-10 px-3 text-sm font-semibold"
             />
           </div>
 
@@ -203,7 +203,7 @@ export function MergeView() {
               id="bundle-target"
               value={bundleTarget}
               onChange={(e) => setBundleTarget(e.target.value)}
-              className="komi-input w-full h-10 px-3 text-sm font-semibold cursor-pointer"
+              className="shs-input w-full h-10 px-3 text-sm font-semibold cursor-pointer"
             >
               <option value="android-shell">android-shell (Gradle APK)</option>
               <option value="capacitor-web">capacitor-web (WebView / TWA)</option>
@@ -242,7 +242,7 @@ export function MergeView() {
                   "application/json",
                 )
               }
-              className="komi-btn-primary h-9 px-4 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="shs-btn-primary h-9 px-4 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export superhyper.json</span>
@@ -257,7 +257,7 @@ export function MergeView() {
                   "text/yaml",
                 )
               }
-              className="komi-btn-secondary h-9 px-4 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="shs-btn-secondary h-9 px-4 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <FileCode2 className="w-3.5 h-3.5" />
               <span>Download Workflow YAML</span>
@@ -273,7 +273,7 @@ export function MergeView() {
           <div className="flex items-center gap-2 overflow-x-auto pb-1">
             {bundleModules.map((m, idx) => (
               <React.Fragment key={m.id}>
-                <div className="komi-panel-flat px-3.5 py-2.5 shrink-0 min-w-[160px]">
+                <div className="shs-panel-flat px-3.5 py-2.5 shrink-0 min-w-[160px]">
                   <div className="font-display text-sm leading-tight truncate">{m.name}</div>
                   <div className="text-[11px] font-mono-code mt-0.5 truncate" style={{ color: "var(--fg-muted)" }}>
                     {m.accepts} → {m.outputs}
@@ -300,14 +300,14 @@ export function MergeView() {
         </div>
 
         {bundleModules.length === 0 ? (
-          <div className="komi-panel-flat p-8 text-center text-sm space-y-2" style={{ color: "var(--fg-muted)" }}>
+          <div className="shs-panel-flat p-8 text-center text-sm space-y-2" style={{ color: "var(--fg-muted)" }}>
             <Layers className="w-6 h-6 mx-auto opacity-60" />
             <p>No modules in your bundle yet. Add one below or click the layers icon on any app card.</p>
           </div>
         ) : (
           <div className="space-y-3">
             {bundleModules.map((mod) => (
-              <div key={mod.id} className="komi-panel-flat p-4 space-y-3">
+              <div key={mod.id} className="shs-panel-flat p-4 space-y-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="font-display text-lg leading-tight truncate">
@@ -321,7 +321,7 @@ export function MergeView() {
                     type="button"
                     onClick={() => removeBundleModule(mod.id)}
                     aria-label={`Remove ${mod.name}`}
-                    className="komi-btn-secondary h-8 px-2.5 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0"
+                    className="shs-btn-secondary h-8 px-2.5 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Remove</span>
@@ -340,7 +340,7 @@ export function MergeView() {
                           runtime: e.target.value as BundleRuntime,
                         })
                       }
-                      className="komi-input w-full h-9 px-2.5 text-xs font-semibold cursor-pointer"
+                      className="shs-input w-full h-9 px-2.5 text-xs font-semibold cursor-pointer"
                     >
                       {BUNDLE_RUNTIME_OPTIONS.map((opt) => (
                         <option key={opt.id} value={opt.id}>
@@ -360,7 +360,7 @@ export function MergeView() {
                       onChange={(e) =>
                         updateBundleModule(mod.id, { accepts: e.target.value })
                       }
-                      className="komi-input w-full h-9 px-2.5 text-xs font-mono-code"
+                      className="shs-input w-full h-9 px-2.5 text-xs font-mono-code"
                     />
                   </div>
 
@@ -374,7 +374,7 @@ export function MergeView() {
                       onChange={(e) =>
                         updateBundleModule(mod.id, { outputs: e.target.value })
                       }
-                      className="komi-input w-full h-9 px-2.5 text-xs font-mono-code"
+                      className="shs-input w-full h-9 px-2.5 text-xs font-mono-code"
                     />
                   </div>
                 </div>
@@ -385,7 +385,7 @@ export function MergeView() {
       </section>
 
       {/* Add Custom Module + Quick Add */}
-      <section className="komi-panel-flat p-5 space-y-4">
+      <section className="shs-panel-flat p-5 space-y-4">
         <h2 className="font-display text-xl">Add Module</h2>
         <form onSubmit={handleAddModule} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <input
@@ -393,12 +393,12 @@ export function MergeView() {
             value={newRepo}
             onChange={(e) => setNewRepo(e.target.value)}
             placeholder="owner/repo"
-            className="komi-input h-9 px-3 text-xs font-mono-code lg:col-span-2"
+            className="shs-input h-9 px-3 text-xs font-mono-code lg:col-span-2"
           />
           <select
             value={newRuntime}
             onChange={(e) => setNewRuntime(e.target.value as BundleRuntime)}
-            className="komi-input h-9 px-2.5 text-xs font-semibold cursor-pointer"
+            className="shs-input h-9 px-2.5 text-xs font-semibold cursor-pointer"
           >
             {BUNDLE_RUNTIME_OPTIONS.map((opt) => (
               <option key={opt.id} value={opt.id}>
@@ -411,11 +411,11 @@ export function MergeView() {
             value={newAccepts}
             onChange={(e) => setNewAccepts(e.target.value)}
             placeholder="accepts"
-            className="komi-input h-9 px-3 text-xs font-mono-code"
+            className="shs-input h-9 px-3 text-xs font-mono-code"
           />
           <button
             type="submit"
-            className="komi-btn-primary h-9 px-4 text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            className="shs-btn-primary h-9 px-4 text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add</span>
@@ -440,7 +440,7 @@ export function MergeView() {
                   type="button"
                   disabled={added}
                   onClick={() => addBundleModule(q)}
-                  className="komi-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="shs-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {added ? <Check className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
                   <span>{q.name}</span>
@@ -452,7 +452,7 @@ export function MergeView() {
       </section>
 
       {/* Usage Steps */}
-      <section className="komi-panel-flat p-5 space-y-3">
+      <section className="shs-panel-flat p-5 space-y-3">
         <h2 className="font-display text-xl">4-Step GitHub Actions Build</h2>
         <ol className="list-decimal pl-5 text-sm space-y-1.5" style={{ color: "var(--fg-muted)" }}>
           <li>Export <span className="font-mono-code" style={{ color: "var(--fg)" }}>superhyper.json</span> using the button above.</li>
@@ -464,13 +464,13 @@ export function MergeView() {
 
       {/* Live Previews */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="komi-panel-flat p-4 space-y-3">
+        <div className="shs-panel-flat p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="font-display text-lg">superhyper.json</div>
             <button
               type="button"
               onClick={() => handleCopy(bundleJson, "bundle")}
-              className="komi-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="shs-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               {copiedBundle ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copiedBundle ? "Copied" : "Copy"}</span>
@@ -488,7 +488,7 @@ export function MergeView() {
           </pre>
         </div>
 
-        <div className="komi-panel-flat p-4 space-y-3">
+        <div className="shs-panel-flat p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="font-display text-lg">build-merged-apk.yml</div>
             <div className="flex items-center gap-2">
@@ -503,7 +503,7 @@ export function MergeView() {
               <button
                 type="button"
                 onClick={() => handleCopy(BUILD_MERGED_APK_WORKFLOW_YAML, "yaml")}
-                className="komi-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="shs-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 {copiedYaml ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copiedYaml ? "Copied" : "Copy"}</span>

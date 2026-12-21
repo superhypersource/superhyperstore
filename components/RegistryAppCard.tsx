@@ -21,7 +21,7 @@ export function RegistryAppCard({
     : null;
 
   return (
-    <div className="komi-panel p-5 flex flex-col gap-4 h-full">
+    <div className="shs-panel p-5 flex flex-col gap-4 h-full">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div
@@ -61,7 +61,7 @@ export function RegistryAppCard({
       </p>
 
       <div
-        className="text-xs font-mono-code pt-3 border-t komi-divider flex flex-wrap gap-x-4 gap-y-1"
+        className="text-xs font-mono-code pt-3 border-t shs-divider flex flex-wrap gap-x-4 gap-y-1"
         style={{ color: "var(--fg-muted)" }}
       >
         {app.minRamMb ? <span>Min RAM: {app.minRamMb} MB</span> : null}
@@ -74,7 +74,7 @@ export function RegistryAppCard({
         <button
           type="button"
           onClick={() => onOpenRuntime(app)}
-          className="komi-btn-primary h-9 px-3.5 inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer whitespace-nowrap"
+          className="shs-btn-primary h-9 px-3.5 inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer whitespace-nowrap"
         >
           <Cpu className="w-3.5 h-3.5" />
           <span>Runtime Bridge</span>
@@ -85,7 +85,7 @@ export function RegistryAppCard({
             href={app.downloadUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="komi-btn-secondary h-9 px-3.5 inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap"
+            className="shs-btn-secondary h-9 px-3.5 inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download</span>
