@@ -1,5 +1,8 @@
 {
   "name": "SuperHyperStore",
   "description": "Open-source app and AI module store by superhypersource with a Git-backed CDN registry, multi-forge discovery, Merge Studio, and Runtime Bridge.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
