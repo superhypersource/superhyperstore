@@ -6,7 +6,7 @@ Open-source app and AI module store built with **Next.js 15 (App Router)**, **Re
 
 - **Live Web Store:** Add your published URL after clicking **Publish**
 - **Organization Hub & Dependency Map:** `/org` (All 9 connected repos, releases & quickstart)
-- **Download Latest APK (v1.9.4-shs.1):** [GitHub Releases](https://github.com/superhypersource/superhyperstore/releases)
+- **Download Latest APK (v1.9.4-shs.4):** [GitHub Releases](https://github.com/superhypersource/superhyperstore/releases/tag/v1.9.4-shs.4)
 - **Starter Template (AI-to-APK):** [superhyperstore-starter](https://github.com/superhypersource/superhyperstore-starter)
 - **CDN Registry Feed:** [superhyperstore-registry](https://github.com/superhypersource/superhyperstore-registry)
 
