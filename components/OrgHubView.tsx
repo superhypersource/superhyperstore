@@ -19,6 +19,7 @@ import {
   Plus,
   RefreshCw,
   Search,
+  ShieldCheck,
   Tag,
   Terminal,
 } from "lucide-react";
@@ -181,6 +182,13 @@ export function OrgHubView() {
             >
               <Layers className="w-3.5 h-3.5" />
               <span>Merge Studio</span>
+            </Link>
+            <Link
+              href="/alm"
+              className="shs-btn-secondary h-10 px-3.5 text-xs font-semibold inline-flex items-center gap-1.5"
+            >
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>ALM Control</span>
             </Link>
             <a
               href={data?.org.htmlUrl || SUPERHYPERSOURCE_URL}

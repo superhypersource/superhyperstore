@@ -118,7 +118,7 @@ describe("org-ecosystem", () => {
 
   it("connects every known repository in the ecosystem graph", () => {
     const repoNames = Object.keys(KNOWN_REPO_BLUEPRINTS);
-    assert.equal(repoNames.length, 9);
+    assert.equal(repoNames.length, 10);
     for (const name of repoNames) {
       const { incoming, outgoing } = getConnectedEdgesForRepo(name, ECOSYSTEM_EDGES);
       assert.ok(

@@ -141,6 +141,16 @@ export const KNOWN_REPO_BLUEPRINTS: Record<string, RepoBlueprint> = {
     defaultAccepts: "project/source",
     defaultOutputs: "android/apk",
   },
+  "superhyperstore-webapk-template": {
+    name: "superhyperstore-webapk-template",
+    category: "Storefront",
+    role: "WebView APK Deployment Template",
+    fallbackDescription:
+      "Template for deploying web projects as SuperHyperStore Android WebView APKs",
+    defaultRuntime: "capacitor-webview",
+    defaultAccepts: "web/url",
+    defaultOutputs: "android/apk",
+  },
   repostitch: {
     name: "repostitch",
     category: "Stitch & Launch",
@@ -223,6 +233,11 @@ export const ECOSYSTEM_EDGES: OrgEcosystemEdge[] = [
     from: "superhyperstore-starter",
     to: "superhyperstore-registry",
     label: "Builds APK & opens manifest PR",
+  },
+  {
+    from: "superhyperstore-webapk-template",
+    to: "superhyperstore-registry",
+    label: "Deploys WebView APK manifest",
   },
   {
     from: "repostitch",
