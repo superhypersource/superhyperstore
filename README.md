@@ -4,11 +4,17 @@ Open-source app and AI module store built with **Next.js 15 (App Router)**, **Re
 
 ## Live App & Ecosystem Links
 
-- **Live Web Store:** Add your published URL after clicking **Publish**
-- **Organization Hub & Dependency Map:** `/org` (All 9 connected repos, releases & quickstart)
+- **Live Web Store (`github.io`):** [https://superhypersource.github.io/superhyperstore-registry/](https://superhypersource.github.io/superhyperstore-registry/)
+- **Submit Project &amp; Claim Verified Badge:** [submit.html](https://superhypersource.github.io/superhyperstore-registry/submit.html)
+- **Recreate Any Open-Source App (StitchOS Pocket):** [recreate.html](https://superhypersource.github.io/superhyperstore-registry/recreate.html)
+- **Universal Software-to-APK Converter:** [converter.html](https://superhypersource.github.io/superhyperstore-registry/converter.html)
+- **0% Commission UPI Tipping (UPI-PG):** [demo/tipping.html](https://superhypersource.github.io/superhyperstore-registry/demo/tipping.html)
+- **Organization Hub &amp; Dependency Map:** `/org` (All 9 connected repos, releases &amp; quickstart)
 - **Download Latest APK (v1.9.4-shs.4):** [GitHub Releases](https://github.com/superhypersource/superhyperstore/releases/tag/v1.9.4-shs.4)
 - **Starter Template (AI-to-APK):** [superhyperstore-starter](https://github.com/superhypersource/superhyperstore-starter)
-- **CDN Registry Feed:** [superhyperstore-registry](https://github.com/superhypersource/superhyperstore-registry)
+- **CDN Registry Feed (`apps.json`):** [superhyperstore-registry](https://github.com/superhypersource/superhyperstore-registry)
+- **StitchOS Pocket Blueprint:** [1nsharma-labs/stitchos-pocket](https://github.com/1nsharma-labs/stitchos-pocket)
+- **UPI-PG Tipping Engine:** [1nsharma-labs/upi-pg](https://github.com/1nsharma-labs/upi-pg)
 
 ## Connected `superhypersource` Repositories
 
