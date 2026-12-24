@@ -175,7 +175,7 @@ export function TrendingView() {
             type="button"
             onClick={() => load(1, false, sort, language)}
             disabled={loading}
-            className="shs-btn-secondary h-10 px-4 text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
+            className="shs-btn-secondary shs-tap h-10 px-4 text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -199,7 +199,7 @@ export function TrendingView() {
                 key={s.id}
                 type="button"
                 onClick={() => setSort(s.id)}
-                className="px-3.5 py-1.5 text-xs font-semibold cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5"
+                className="shs-tap px-3.5 py-1.5 text-xs font-semibold cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5"
                 style={{
                   backgroundColor: active ? "var(--primary)" : "transparent",
                   color: active ? "var(--on-primary)" : "var(--fg-muted)",
@@ -243,7 +243,7 @@ export function TrendingView() {
         </div>
         <Link
           href="/deploy"
-          className="shs-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0"
+          className="shs-btn-secondary shs-tap h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0"
         >
           Open Deploy
           <ArrowRight className="w-3.5 h-3.5" />
@@ -295,7 +295,7 @@ export function TrendingView() {
                 type="button"
                 disabled={loadingMore}
                 onClick={() => load(page + 1, true, sort, language)}
-                className="shs-btn-secondary h-10 px-6 text-sm font-semibold cursor-pointer disabled:opacity-60"
+                className="shs-btn-secondary shs-tap h-10 px-6 text-sm font-semibold cursor-pointer disabled:opacity-60"
               >
                 {loadingMore ? "Loading more..." : "Load more trending repos"}
               </button>

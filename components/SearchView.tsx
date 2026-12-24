@@ -106,7 +106,7 @@ export function SearchView() {
           </div>
           <button
             type="submit"
-            className="shs-btn-primary h-11 px-6 text-sm font-semibold cursor-pointer whitespace-nowrap"
+            className="shs-btn-primary shs-tap h-11 px-6 text-sm font-semibold cursor-pointer whitespace-nowrap"
           >
             Search
           </button>
@@ -219,7 +219,7 @@ export function SearchView() {
                   setQuery(term);
                   runSearch(term, host, sort);
                 }}
-                className="shs-btn-secondary h-8 px-3 text-xs font-semibold cursor-pointer"
+                className="shs-btn-secondary shs-tap h-8 px-3 text-xs font-semibold cursor-pointer"
               >
                 {term}
               </button>

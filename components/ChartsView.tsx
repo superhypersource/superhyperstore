@@ -79,7 +79,7 @@ export function ChartsView() {
                   key={m.id}
                   type="button"
                   onClick={() => setSort(m.id)}
-                  className="px-3 py-1 text-xs font-semibold cursor-pointer whitespace-nowrap"
+                  className="shs-tap px-3 py-1 text-xs font-semibold cursor-pointer whitespace-nowrap"
                   style={{
                     backgroundColor: active ? "var(--primary)" : "transparent",
                     color: active ? "var(--on-primary)" : "var(--fg-muted)",
@@ -95,7 +95,7 @@ export function ChartsView() {
           <button
             type="button"
             onClick={fetchCharts}
-            className="shs-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="shs-btn-secondary shs-tap h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Refresh</span>

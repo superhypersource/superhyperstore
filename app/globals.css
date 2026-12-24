@@ -388,10 +388,198 @@ body {
   border-radius: var(--radius-control);
 }
 
+/* Tactile button & control tap physics */
+.shs-btn-primary:active,
+.shs-btn-secondary:active,
+.shs-tap:active {
+  transform: scale(0.95);
+}
+
+.shs-tap {
+  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    opacity 140ms ease;
+}
+
+.shs-tap:hover {
+  transform: translateY(-1px);
+}
+
+/* Prismatic Aurora Viewport Edge Ribbons (inspired by luminous typer chrome) */
+.shs-prism-edges::before,
+.shs-prism-edges::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  pointer-events: none;
+  z-index: 40;
+  background: linear-gradient(
+    180deg,
+    #38bdf8 0%,
+    #3b82f6 20%,
+    #8b5cf6 42%,
+    #ec4899 64%,
+    #f59e0b 82%,
+    #10b981 100%
+  );
+  background-size: 100% 240%;
+  animation: shs-aurora-flow 12s ease-in-out infinite alternate;
+  opacity: 0.42;
+}
+
+.shs-prism-edges::before {
+  left: 0;
+  box-shadow: 2px 0 14px -2px rgba(59, 130, 246, 0.25);
+}
+
+.shs-prism-edges::after {
+  right: 0;
+  background-position: 0% 100%;
+  box-shadow: -2px 0 14px -2px rgba(139, 92, 246, 0.25);
+}
+
+.dark .shs-prism-edges::before,
+.dark .shs-prism-edges::after {
+  opacity: 0.85;
+}
+
+.dark .shs-prism-edges::before {
+  box-shadow: 2px 0 18px 0 rgba(56, 189, 248, 0.45);
+}
+
+.dark .shs-prism-edges::after {
+  box-shadow: -2px 0 18px 0 rgba(168, 85, 247, 0.45);
+}
+
+@keyframes shs-aurora-flow {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
+@keyframes shs-prism-sweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes shs-sparkle-drift {
+  0% {
+    transform: translate3d(-18%, 0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(18%, 0, 0);
+    opacity: 0.25;
+  }
+}
+
+/* Floating Prismatic Glass Command / Search Bar */
+.shs-prism-bar-shell {
+  position: relative;
+  border-radius: 22px;
+  padding: 1.5px;
+  background: linear-gradient(
+    120deg,
+    #38bdf8,
+    #3b82f6,
+    #8b5cf6,
+    #ec4899,
+    #10b981,
+    #38bdf8
+  );
+  background-size: 280% 280%;
+  animation: shs-prism-sweep 9s ease infinite;
+  box-shadow:
+    0 12px 32px -10px rgba(29, 78, 216, 0.35),
+    0 0 24px -6px rgba(139, 92, 246, 0.25);
+}
+
+.dark .shs-prism-bar-shell {
+  box-shadow:
+    0 14px 38px -8px rgba(0, 0, 0, 0.72),
+    0 0 28px -6px rgba(56, 189, 248, 0.38),
+    0 0 36px -10px rgba(168, 85, 247, 0.35);
+}
+
+.shs-prism-bar-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20.5px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+}
+
+.dark .shs-prism-bar-inner {
+  background: linear-gradient(
+    115deg,
+    rgba(13, 25, 46, 0.88) 0%,
+    rgba(18, 36, 62, 0.86) 52%,
+    rgba(22, 27, 48, 0.9) 100%
+  );
+}
+
+.shs-prism-constellation {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.4px 1.4px at 14% 38%, rgba(56, 189, 248, 0.75) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 32% 68%, rgba(167, 139, 250, 0.75) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 56% 28%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 74% 64%, rgba(52, 211, 153, 0.7) 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 88% 36%, rgba(56, 189, 248, 0.8) 50%, transparent 100%),
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(56, 189, 248, 0.08) 28%,
+      rgba(255, 255, 255, 0.14) 50%,
+      rgba(167, 139, 250, 0.08) 72%,
+      transparent 100%
+    );
+  opacity: 0.45;
+  animation: shs-sparkle-drift 7.5s ease-in-out infinite alternate;
+}
+
+.dark .shs-prism-constellation {
+  opacity: 0.82;
+}
+
+/* Disable continuous shimmer when user selects Motion: None */
+[data-motion="none"] .shs-prism-edges::before,
+[data-motion="none"] .shs-prism-edges::after,
+[data-motion="none"] .shs-prism-bar-shell,
+[data-motion="none"] .shs-prism-constellation {
+  animation: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .shs-card-interactive,
   .shs-btn-primary,
-  .shs-btn-secondary {
+  .shs-btn-secondary,
+  .shs-tap {
     transition: none;
+  }
+  .shs-prism-edges::before,
+  .shs-prism-edges::after,
+  .shs-prism-bar-shell,
+  .shs-prism-constellation {
+    animation: none;
   }
 }

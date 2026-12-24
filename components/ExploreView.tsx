@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowRight, Network, RefreshCw, Search, TrendingUp } from "lucide-react";
+import { ArrowRight, Network, RefreshCw, Search, ShieldCheck, TrendingUp } from "lucide-react";
 import type {
   DiscoveryPlatform,
   FeedCategory,
@@ -215,7 +215,7 @@ export function ExploreView() {
           <Link
             href="/search"
             aria-label="Search apps"
-            className="shs-btn-secondary w-10 h-10 inline-flex items-center justify-center shrink-0"
+            className="shs-btn-secondary shs-tap w-10 h-10 inline-flex items-center justify-center shrink-0"
           >
             <Search className="w-4 h-4" />
           </Link>
@@ -224,7 +224,7 @@ export function ExploreView() {
             aria-label="Filter by platform"
             value={platform}
             onChange={(e) => setPlatform(e.target.value as DiscoveryPlatform)}
-            className="shs-input h-10 px-3 text-sm font-semibold cursor-pointer min-w-[120px]"
+            className="shs-input shs-tap h-10 px-3 text-sm font-semibold cursor-pointer min-w-[120px]"
             style={{ boxShadow: "var(--shadow-control)" }}
           >
             {PLATFORM_OPTIONS.map((p) => (
@@ -259,7 +259,7 @@ export function ExploreView() {
           aria-checked={liveTrending}
           aria-label="Toggle Live GitHub Trending"
           onClick={() => setLiveTrending((v) => !v)}
-          className="relative inline-flex items-center w-14 h-7 cursor-pointer shrink-0 transition-colors"
+          className="shs-tap relative inline-flex items-center w-14 h-7 cursor-pointer shrink-0 transition-colors"
           style={{
             backgroundColor: liveTrending ? "var(--primary)" : "var(--surface)",
             border: "var(--border-control) solid var(--outline)",
@@ -286,7 +286,7 @@ export function ExploreView() {
               key={c.id}
               type="button"
               onClick={() => handleChipClick(c.id)}
-              className="px-3.5 py-1.5 text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+              className="shs-tap px-3.5 py-1.5 text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors"
               style={{
                 backgroundColor: active ? "var(--primary)" : "var(--surface)",
                 color: active ? "var(--on-primary)" : "var(--fg-muted)",
@@ -319,7 +319,7 @@ export function ExploreView() {
           <button
             type="button"
             onClick={() => loadFeed(1, false)}
-            className="shs-btn-secondary h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="shs-btn-secondary shs-tap h-8 px-3 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Refresh</span>
@@ -396,17 +396,26 @@ export function ExploreView() {
               superhypersource Ecosystem Hub
             </h2>
             <p className="text-xs mt-0.5" style={{ color: "var(--fg-muted)" }}>
-              All 9 connected repos, live release files, versions, dependency map, and copy-ready setup.
+              10 superhypersource + 31 1nsharma-labs repos, live releases, ALM control plane, and copy-ready setup.
             </p>
           </div>
         </div>
-        <Link
-          href="/org"
-          className="shs-btn-primary h-9 px-4 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 self-start sm:self-center"
-        >
-          <span>Open Org Hub</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </Link>
+        <div className="flex items-center gap-2 shrink-0 self-start sm:self-center flex-wrap">
+          <Link
+            href="/alm"
+            className="shs-btn-secondary shs-tap h-9 px-3.5 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
+          >
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span>ALM Control</span>
+          </Link>
+          <Link
+            href="/org"
+            className="shs-btn-primary shs-tap h-9 px-4 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
+          >
+            <span>Open Org Hub</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
       </section>
 
       {/* SuperHyperStore CDN Registry Section */}
@@ -436,7 +445,7 @@ export function ExploreView() {
                   key={opt.value}
                   type="button"
                   onClick={() => setMaxRamMb(opt.value)}
-                  className="px-2.5 py-1 text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+                  className="shs-tap px-2.5 py-1 text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors"
                   style={{
                     backgroundColor: active ? "var(--primary)" : "transparent",
                     color: active ? "var(--on-primary)" : "var(--fg-muted)",

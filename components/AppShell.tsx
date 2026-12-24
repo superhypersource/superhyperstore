@@ -1,14 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { motion } from "motion/react";
 import {
   Bookmark,
   Check,
   Compass,
   Cpu,
   Flame,
+  Github,
   Layers,
   Moon,
   Network,
@@ -16,7 +18,9 @@ import {
   PanelLeftOpen,
   Rocket,
   Search,
+  Settings,
   ShieldCheck,
+  SlidersHorizontal,
   Sun,
   TrendingUp,
   User,
@@ -27,7 +31,22 @@ import {
   type DiscoveryPlatform,
   type FeedCategory,
 } from "@/lib/types";
+import {
+  NAV_GROUP_LABELS,
+  countActiveStoreFilters,
+  getMobileRoutes,
+  getSidebarRoutes,
+  resolveCommandDestination,
+  type AppRouteItem,
+  type NavGroupId,
+} from "@/lib/nav-config";
 import { PlatformIcon, platformLabel } from "./PlatformIcon";
+import { FilterSheetModal } from "./FilterSheetModal";
+import {
+  ProfileSheetModal,
+  type ProfileSessionUser,
+} from "./ProfileMenuPopover";
+import { PrismCommandBar } from "./PrismCommandBar";
 
 const SIDEBAR_PLATFORMS: DiscoveryPlatform[] = [
   "All",
@@ -37,28 +56,7 @@ const SIDEBAR_PLATFORMS: DiscoveryPlatform[] = [
   "Linux",
 ];
 
-const NAV_ITEMS = [
-  { href: "/", label: "Explore", icon: Compass },
-  { href: "/trending", label: "GitHub Trending", icon: Flame },
-  { href: "/charts", label: "Top Charts", icon: TrendingUp },
-  { href: "/you", label: "Library", icon: Bookmark },
-  { href: "/deploy", label: "Deploy", icon: Rocket },
-  { href: "/merge", label: "Merge", icon: Layers },
-  { href: "/org", label: "Org Hub", icon: Network },
-  { href: "/alm", label: "ALM Control", icon: ShieldCheck },
-  { href: "/search", label: "Search", icon: Search },
-  { href: "/runtime", label: "Runtimes", icon: Cpu },
-  { href: "/tweaks", label: "Settings", icon: User },
-];
-
-const MOBILE_NAV_ITEMS = [
-  { href: "/", label: "Explore", icon: Compass },
-  { href: "/trending", label: "Trending", icon: Flame },
-  { href: "/charts", label: "Charts", icon: TrendingUp },
-  { href: "/deploy", label: "Deploy", icon: Rocket },
-  { href: "/merge", label: "Merge", icon: Layers },
-  { href: "/you", label: "Library", icon: Bookmark },
-];
+const NAV_GROUPS: NavGroupId[] = ["discover", "ecosystem", "system"];
 
 const CATEGORY_LABELS: Record<FeedCategory, string> = {
   All: "All",
@@ -71,6 +69,41 @@ const CATEGORY_LABELS: Record<FeedCategory, string> = {
   Tools: "Tools",
 };
 
+function RouteIcon({
+  iconKey,
+  className,
+}: {
+  iconKey: AppRouteItem["iconKey"];
+  className?: string;
+}) {
+  switch (iconKey) {
+    case "compass":
+      return <Compass className={className} />;
+    case "flame":
+      return <Flame className={className} />;
+    case "trending":
+      return <TrendingUp className={className} />;
+    case "search":
+      return <Search className={className} />;
+    case "network":
+      return <Network className={className} />;
+    case "shield":
+      return <ShieldCheck className={className} />;
+    case "rocket":
+      return <Rocket className={className} />;
+    case "layers":
+      return <Layers className={className} />;
+    case "bookmark":
+      return <Bookmark className={className} />;
+    case "cpu":
+      return <Cpu className={className} />;
+    case "settings":
+      return <Settings className={className} />;
+    case "login":
+      return <Github className={className} />;
+  }
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -81,12 +114,50 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setPlatform,
     category,
     setCategory,
+    maxRamMb,
+    forgejoHosts,
     sidebarCollapsed,
     setSidebarCollapsed,
     favourites,
     trackedApps,
   } = useStore();
+
   const [quickQuery, setQuickQuery] = useState("");
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [sessionUser, setSessionUser] = useState<ProfileSessionUser | null>(
+    null,
+  );
+
+  // Hydrate real GitHub session state for the Profile button & menu
+  useEffect(() => {
+    let active = true;
+    fetch("/api/auth/session", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data) return;
+        if (data.authenticated && data.user?.login) {
+          setSessionUser({
+            login: data.user.login,
+            name: data.user.name ?? null,
+            avatarUrl: data.user.avatarUrl ?? "",
+            htmlUrl:
+              data.user.htmlUrl ?? `https://github.com/${data.user.login}`,
+          });
+        } else {
+          setSessionUser(null);
+        }
+      })
+      .catch(() => {
+        if (active) setSessionUser(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
+
+  const sidebarRoutes = getSidebarRoutes();
+  const mobileRoutes = getMobileRoutes();
 
   const isBrowsePage =
     pathname === "/" || pathname === "/charts" || pathname === "/search";
@@ -94,6 +165,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const isDark = theme.mode === "dark" || theme.mode === "oled";
   const isBlueprint = theme.personality === "blueprint";
+  const reduceMotion = theme.motion === "none";
+
+  const activeFilterCount = countActiveStoreFilters({
+    platform,
+    category,
+    maxRamMb,
+  });
 
   const handleToggleDark = () => {
     updateTheme({ mode: isDark ? "light" : "dark" });
@@ -101,31 +179,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const handleQuickSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmed = quickQuery.trim();
-    if (trimmed) {
-      router.push(`/search?q=${encodeURIComponent(trimmed)}`);
-    } else {
-      router.push("/search");
-    }
+    const dest = resolveCommandDestination(quickQuery, forgejoHosts);
+    router.push(dest);
   };
 
   const savedCount = favourites.length + trackedApps.length;
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col shs-prism-edges">
       {/* Top header bar */}
       <header
-        className="sticky top-0 z-30 h-14 px-4 md:px-5 flex items-center justify-between gap-4"
+        className="sticky top-0 z-30 h-14 px-3.5 sm:px-5 flex items-center justify-between gap-2.5 sm:gap-4"
         style={{
           backgroundColor: "var(--surface)",
           borderBottom: "1px solid var(--outline)",
         }}
       >
-        <div className="flex items-center gap-3 min-w-0 shrink-0">
-          <button
+        <div className="flex items-center gap-2.5 min-w-0 shrink-0">
+          <motion.button
             type="button"
+            whileTap={reduceMotion ? undefined : { scale: 0.9 }}
             onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-            className="hidden md:inline-flex items-center justify-center w-9 h-9 cursor-pointer transition-colors hover:opacity-80 shrink-0"
+            className="hidden md:inline-flex items-center justify-center w-9 h-9 cursor-pointer transition-colors hover:opacity-80 shrink-0 shs-tap"
             style={{
               color: "var(--fg)",
               borderRadius: "var(--radius-control)",
@@ -137,11 +212,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             ) : (
               <PanelLeftClose className="w-4 h-4" />
             )}
-          </button>
+          </motion.button>
 
           <Link
             href="/"
-            className="flex items-center gap-2.5 whitespace-nowrap shrink-0"
+            className="flex items-center gap-2 whitespace-nowrap shrink-0 shs-tap"
           >
             <img
               src={isDark ? "/hyperstore-logo-dark.jpg" : "/hyperstore-logo.jpg"}
@@ -152,7 +227,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 border: "1px solid var(--outline)",
               }}
             />
-            <span className="font-display text-lg leading-none tracking-tight">
+            <span className="font-display text-base sm:text-lg leading-none tracking-tight">
               <span>Super</span>
               <span style={{ color: "var(--primary)" }}>Hyper</span>
               <span>Store</span>
@@ -173,30 +248,96 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="search"
               value={quickQuery}
               onChange={(e) => setQuickQuery(e.target.value)}
-              placeholder="Search apps, owners, or paste repo URL..."
+              placeholder="Search apps, owner/repo, or type alm..."
               className="shs-input w-full h-9 pl-9 pr-3 text-sm"
             />
           </div>
         </form>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <button
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Header Filter Trigger */}
+          <motion.button
             type="button"
+            whileTap={reduceMotion ? undefined : { scale: 0.9 }}
+            onClick={() => setFilterOpen(true)}
+            className="shs-btn-secondary shs-tap relative inline-flex items-center justify-center h-9 px-2.5 lg:px-3 gap-1.5 cursor-pointer shrink-0"
+            aria-label={
+              activeFilterCount > 0
+                ? `Open filters (${activeFilterCount} active)`
+                : "Open filters"
+            }
+            title="Filters"
+            style={
+              activeFilterCount > 0
+                ? {
+                    borderColor: "var(--primary)",
+                    backgroundColor: "var(--primary-soft)",
+                    color: "var(--primary)",
+                  }
+                : undefined
+            }
+          >
+            <SlidersHorizontal className="w-4 h-4 shrink-0" />
+            <span className="hidden lg:inline text-xs font-semibold">
+              Filter
+            </span>
+            {activeFilterCount > 0 && (
+              <span
+                className="text-[10px] font-mono-code font-bold leading-none min-w-[16px] h-4 px-1 inline-flex items-center justify-center rounded-full"
+                style={{
+                  backgroundColor: "var(--primary)",
+                  color: "var(--on-primary)",
+                }}
+              >
+                {activeFilterCount}
+              </span>
+            )}
+          </motion.button>
+
+          {/* Theme Mode Toggle */}
+          <motion.button
+            type="button"
+            whileTap={reduceMotion ? undefined : { scale: 0.9 }}
             onClick={handleToggleDark}
-            className="shs-btn-secondary inline-flex items-center justify-center w-9 h-9 cursor-pointer shrink-0"
+            className="shs-btn-secondary shs-tap inline-flex items-center justify-center w-9 h-9 cursor-pointer shrink-0"
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             title={isDark ? "Switch to light mode" : "Switch to dark mode"}
           >
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
+          </motion.button>
 
+          {/* Header Library Shortcut (desktop/tablet) */}
           <Link
             href="/you"
-            className="shs-btn-primary h-9 px-3.5 inline-flex items-center gap-2 text-xs font-semibold whitespace-nowrap shrink-0"
+            className="shs-btn-primary shs-tap hidden sm:inline-flex h-9 px-3 items-center gap-1.5 text-xs font-semibold whitespace-nowrap shrink-0"
           >
             <Bookmark className="w-3.5 h-3.5" />
             <span>Library{savedCount > 0 ? ` (${savedCount})` : ""}</span>
           </Link>
+
+          {/* Header Profile Trigger */}
+          <motion.button
+            type="button"
+            whileTap={reduceMotion ? undefined : { scale: 0.9 }}
+            onClick={() => setProfileOpen(true)}
+            className="shs-btn-secondary shs-tap inline-flex items-center justify-center w-9 h-9 overflow-hidden cursor-pointer shrink-0 p-0"
+            aria-label={
+              sessionUser
+                ? `Open profile (${sessionUser.login})`
+                : "Open profile menu"
+            }
+            title={sessionUser ? `@${sessionUser.login}` : "Profile"}
+          >
+            {sessionUser?.avatarUrl ? (
+              <img
+                src={sessionUser.avatarUrl}
+                alt={sessionUser.login}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <User className="w-4 h-4" />
+            )}
+          </motion.button>
         </div>
       </header>
 
@@ -204,55 +345,76 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Desktop Sidebar */}
         <aside
           className={`hidden md:flex flex-col shrink-0 sticky top-14 h-[calc(100vh-3.5rem)] overflow-y-auto transition-[width] duration-150 ${
-            sidebarCollapsed ? "w-[72px] px-2" : "w-[224px] px-3"
+            sidebarCollapsed ? "w-[72px] px-2" : "w-[228px] px-3"
           } py-4 gap-1`}
           style={{
             backgroundColor: "var(--surface)",
             borderRight: "1px solid var(--outline)",
           }}
         >
-          {!sidebarCollapsed && (
-            <div className="px-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--fg-muted)" }}>
-              Navigation
-            </div>
-          )}
-
-          <nav className="flex flex-col gap-0.5">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const selected =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
-
+          <nav className="flex flex-col gap-3" aria-label="Primary navigation">
+            {NAV_GROUPS.map((groupId) => {
+              const items = sidebarRoutes.filter((r) => r.group === groupId);
+              if (items.length === 0) return null;
               return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  title={sidebarCollapsed ? item.label : undefined}
-                  className={`flex items-center ${
-                    sidebarCollapsed ? "justify-center h-10" : "h-9 px-2.5 gap-2.5"
-                  } text-sm font-medium transition-colors whitespace-nowrap`}
-                  style={{
-                    backgroundColor: selected ? "var(--primary-soft)" : "transparent",
-                    color: selected ? "var(--primary)" : "var(--fg-muted)",
-                    borderRadius: "var(--radius-control)",
-                    fontWeight: selected ? 700 : 500,
-                  }}
-                >
-                  <Icon className="w-4 h-4 shrink-0" />
+                <div key={groupId} className="flex flex-col gap-0.5">
                   {!sidebarCollapsed && (
-                    <span className="flex-1 truncate">{item.label}</span>
+                    <div
+                      className="px-2.5 pb-1 text-[10.5px] font-bold uppercase tracking-wider"
+                      style={{ color: "var(--fg-muted)" }}
+                    >
+                      {NAV_GROUP_LABELS[groupId]}
+                    </div>
                   )}
-                </Link>
+                  {items.map((item) => {
+                    const selected =
+                      item.href === "/"
+                        ? pathname === "/"
+                        : pathname.startsWith(item.href);
+
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        title={sidebarCollapsed ? item.label : item.description}
+                        className={`shs-tap flex items-center ${
+                          sidebarCollapsed
+                            ? "justify-center h-9.5"
+                            : "h-9 px-2.5 gap-2.5"
+                        } text-sm font-medium whitespace-nowrap`}
+                        style={{
+                          backgroundColor: selected
+                            ? "var(--primary-soft)"
+                            : "transparent",
+                          color: selected
+                            ? "var(--primary)"
+                            : "var(--fg-muted)",
+                          borderRadius: "var(--radius-control)",
+                          fontWeight: selected ? 700 : 500,
+                        }}
+                      >
+                        <RouteIcon
+                          iconKey={item.iconKey}
+                          className="w-4 h-4 shrink-0"
+                        />
+                        {!sidebarCollapsed && (
+                          <span className="flex-1 truncate">{item.label}</span>
+                        )}
+                      </Link>
+                    );
+                  })}
+                </div>
               );
             })}
           </nav>
 
           {isBrowsePage && (
-            <div className="mt-5 pt-4 border-t shs-divider flex flex-col gap-0.5">
+            <div className="mt-4 pt-4 border-t shs-divider flex flex-col gap-0.5">
               {!sidebarCollapsed && (
-                <div className="px-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--fg-muted)" }}>
+                <div
+                  className="px-2.5 pb-1.5 text-[10.5px] font-bold uppercase tracking-wider"
+                  style={{ color: "var(--fg-muted)" }}
+                >
                   Platform
                 </div>
               )}
@@ -265,13 +427,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     type="button"
                     onClick={() => setPlatform(p)}
                     title={sidebarCollapsed ? platformLabel(p) : undefined}
-                    className={`flex items-center cursor-pointer transition-colors ${
+                    className={`shs-tap flex items-center cursor-pointer ${
                       sidebarCollapsed
                         ? "justify-center h-9"
                         : "h-8 px-2.5 gap-2.5 text-left"
                     } text-sm whitespace-nowrap`}
                     style={{
-                      backgroundColor: selected && sidebarCollapsed ? "var(--primary-soft)" : "transparent",
+                      backgroundColor:
+                        selected && sidebarCollapsed
+                          ? "var(--primary-soft)"
+                          : "transparent",
                       color: selected ? "var(--fg)" : "var(--fg-muted)",
                       fontWeight: selected ? 600 : 400,
                       borderRadius: "var(--radius-control)",
@@ -281,13 +446,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       <span
                         className="w-3.5 h-3.5 inline-flex items-center justify-center shrink-0"
                         style={{
-                          backgroundColor: selected ? "var(--primary)" : "transparent",
-                          border: `1.5px solid ${selected ? "var(--primary)" : "var(--outline)"}`,
+                          backgroundColor: selected
+                            ? "var(--primary)"
+                            : "transparent",
+                          border: `1.5px solid ${
+                            selected ? "var(--primary)" : "var(--outline)"
+                          }`,
                           borderRadius: isBlueprint ? "2px" : "4px",
                           color: "var(--on-primary)",
                         }}
                       >
-                        {selected && <Check className="w-2.5 h-2.5 stroke-[3]" />}
+                        {selected && (
+                          <Check className="w-2.5 h-2.5 stroke-[3]" />
+                        )}
                       </span>
                     )}
                     <PlatformIcon platform={p} className="w-3.5 h-3.5 shrink-0" />
@@ -301,9 +472,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           )}
 
           {isExplorePage && (
-            <div className="mt-5 pt-4 border-t shs-divider flex flex-col gap-0.5">
+            <div className="mt-4 pt-4 border-t shs-divider flex flex-col gap-0.5">
               {!sidebarCollapsed && (
-                <div className="px-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--fg-muted)" }}>
+                <div
+                  className="px-2.5 pb-1.5 text-[10.5px] font-bold uppercase tracking-wider"
+                  style={{ color: "var(--fg-muted)" }}
+                >
                   Categories
                 </div>
               )}
@@ -316,7 +490,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     type="button"
                     onClick={() => setCategory(c)}
                     title={sidebarCollapsed ? CATEGORY_LABELS[c] : undefined}
-                    className={`flex items-center cursor-pointer transition-colors ${
+                    className={`shs-tap flex items-center cursor-pointer ${
                       sidebarCollapsed
                         ? "justify-center h-8"
                         : "h-7.5 px-2.5 gap-2.5 text-left"
@@ -330,7 +504,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     <span
                       className="w-1.5 h-1.5 shrink-0 rounded-full"
                       style={{
-                        backgroundColor: selected ? "var(--primary)" : "var(--outline)",
+                        backgroundColor: selected
+                          ? "var(--primary)"
+                          : "var(--outline)",
                       }}
                     />
                     {!sidebarCollapsed && (
@@ -355,41 +531,68 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           )}
         </aside>
 
-        {/* Main Content Viewport */}
-        <main className="flex-1 min-w-0 pb-20 md:pb-12">
+        {/* Main Content Viewport — generous bottom clearance for floating PrismCommandBar */}
+        <main className="flex-1 min-w-0 pb-36 md:pb-24">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
             {children}
           </div>
         </main>
       </div>
 
-      {/* Mobile Bottom Navigation */}
+      {/* Floating Prismatic Glass Command / Typer Bar */}
+      <PrismCommandBar
+        onOpenFilters={() => setFilterOpen(true)}
+        onOpenProfile={() => setProfileOpen(true)}
+        user={sessionUser}
+      />
+
+      {/* Mobile Bottom Navigation (5 clean items with top active indicator rail) */}
       <nav
-        className="md:hidden fixed bottom-0 inset-x-0 z-30 h-14 flex items-center justify-around px-1"
+        aria-label="Mobile navigation"
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 h-14 grid grid-cols-5 items-stretch"
         style={{
           backgroundColor: "var(--surface)",
           borderTop: "1px solid var(--outline)",
         }}
       >
-        {MOBILE_NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
+        {mobileRoutes.map((item) => {
           const selected =
             item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
           return (
             <Link
               key={item.href}
               href={item.href}
-              className="flex flex-col items-center justify-center gap-0.5 px-2.5 py-1 text-[10px] font-semibold whitespace-nowrap"
+              className="shs-tap relative flex flex-col items-center justify-center gap-0.5 px-1 text-[10px] font-semibold whitespace-nowrap"
               style={{
                 color: selected ? "var(--primary)" : "var(--fg-muted)",
               }}
             >
-              <Icon className="w-4 h-4" />
-              <span>{item.label}</span>
+              {selected && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 inset-x-3 h-[2px] rounded-full"
+                  style={{ backgroundColor: "var(--primary)" }}
+                />
+              )}
+              <RouteIcon iconKey={item.iconKey} className="w-4 h-4" />
+              <span>{item.shortLabel || item.label}</span>
             </Link>
           );
         })}
       </nav>
+
+      {/* Interactive Filter & Profile Sheets */}
+      <FilterSheetModal
+        open={filterOpen}
+        onClose={() => setFilterOpen(false)}
+      />
+      <ProfileSheetModal
+        open={profileOpen}
+        onClose={() => setProfileOpen(false)}
+        user={sessionUser}
+        onSignedOut={() => setSessionUser(null)}
+      />
     </div>
   );
 }
+

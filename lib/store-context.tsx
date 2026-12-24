@@ -162,7 +162,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   const [platform, setPlatform] = useState<DiscoveryPlatform>("All");
   const [category, setCategory] = useState<FeedCategory>("All");
-  const [maxRamMb, setMaxRamMb] = useState<number>(8192);
+  const [maxRamMb, setMaxRamMb] = useState<number>(0);
 
   useEffect(() => {
     try {
